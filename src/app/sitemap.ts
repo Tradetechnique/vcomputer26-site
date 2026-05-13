@@ -16,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       priority: 0.7,
     })),
+    { url: `${siteUrl}/mentions-legales`, lastModified: now, priority: 0.3 },
   ];
 }

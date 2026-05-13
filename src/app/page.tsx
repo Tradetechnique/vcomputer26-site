@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+
 import { getSortedArticles } from "@/lib/articles";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 import { Hero } from "@/components/hero";
 import { AnimatedSection } from "@/components/animated-section";
@@ -6,7 +9,12 @@ import { ServicesGrid } from "@/components/services-grid";
 import { ContactForm } from "@/components/contact-form";
 import { DecorativeGrid } from "@/components/decorative-grid";
 import { FloatingOrbs } from "@/components/floating-orbs";
+import { JsonLd } from "@/components/json-ld";
 import { Card, CardContent } from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const stats = [
   { label: "Années d'expérience", value: "10+" },
@@ -26,6 +34,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={[organizationSchema(), websiteSchema()]} />
       <Hero />
 
       {/* À propos */}

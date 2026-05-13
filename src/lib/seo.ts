@@ -1,0 +1,100 @@
+/**
+ * Helpers SEO : JSON-LD structuré (Schema.org).
+ * Tout est typé pour éviter les fautes et passer Rich Results Test.
+ */
+
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vcomputer26.com";
+
+export const siteName = "vcomputer26";
+export const siteTagline = "Your Vision, Our Innovation";
+export const siteDescription =
+  "vcomputer26 — solutions digitales sur mesure : sites web, e-commerce, Odoo, Amazon Vendor, CRM, GoHighLevel, IA et automatisation.";
+
+/**
+ * Organisation (à mettre sur l'accueil).
+ * Débloque les rich snippets : nom, logo, URL, sameAs des réseaux sociaux.
+ */
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: siteName,
+    alternateName: "Vcomputer26",
+    url: siteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/logo.svg`,
+      width: 260,
+      height: 300,
+    },
+    description: siteDescription,
+    slogan: siteTagline,
+    // Ajoute ici tes réseaux sociaux pour renforcer la knowledge graph Google :
+    // sameAs: [
+    //   "https://www.linkedin.com/company/vcomputer26",
+    //   "https://x.com/vcomputer26",
+    // ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      availableLanguage: ["fr", "en"],
+      url: `${siteUrl}/#contact`,
+    },
+  };
+}
+
+/**
+ * Site (formulaire de recherche éventuel, identité du site).
+ */
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: siteUrl,
+    name: siteName,
+    description: siteDescription,
+    inLanguage: "fr-FR",
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+/**
+ * Service (à mettre sur chaque page article).
+ * Indique à Google qu'on offre ce service spécifique.
+ */
+export function serviceSchema(args: {
+  name: string;
+  description: string;
+  url: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: args.name,
+    description: args.description,
+    url: `${siteUrl}${args.url}`,
+    provider: { "@id": `${siteUrl}/#organization` },
+    areaServed: { "@type": "Country", name: "France" },
+  };
+}
+
+/**
+ * Fil d'Ariane structuré (s'affiche dans les résultats Google).
+ */
+export function breadcrumbSchema(
+  items: Array<{ name: string; url: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${siteUrl}${item.url}`,
+    })),
+  };
+}
