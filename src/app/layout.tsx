@@ -19,7 +19,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vcomputer26.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vcomputer26.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useMDXComponent } from "next-contentlayer2/hooks";
+import { getMDXComponent } from "next-contentlayer2/hooks";
 
 import { getArticleBySlug, getSortedArticles } from "@/lib/articles";
 import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
@@ -14,15 +14,18 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedServices } from "@/components/related-services";
 
 interface PageParams {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return getSortedArticles().map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: PageParams): Metadata {
-  const article = getArticleBySlug(params.slug);
+export async function generateMetadata({
+  params,
+}: PageParams): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
   if (!article) return {};
   return {
     title: article.title,
@@ -42,10 +45,11 @@ export function generateMetadata({ params }: PageParams): Metadata {
   };
 }
 
-export default function ArticlePage({ params }: PageParams) {
-  const article = getArticleBySlug(params.slug);
+export default async function ArticlePage({ params }: PageParams) {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
   if (!article) notFound();
-  const MDX = useMDXComponent(article.body.code);
+  const MDX = getMDXComponent(article.body.code);
 
   const breadcrumbs = [
     { name: "Services", url: "/articles" },
@@ -80,6 +84,7 @@ export default function ArticlePage({ params }: PageParams) {
         </div>
 
         <div className="prose-article">
+          {/* eslint-disable-next-line react-hooks/static-components -- composant serveur : le MDX est compilé une fois par rendu, aucun état client à préserver */}
           <MDX />
         </div>
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSortedArticles } from "@/lib/articles";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vcomputer26.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vcomputer26.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getSortedArticles();

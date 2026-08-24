@@ -36,7 +36,9 @@ const contactSchema = z.object({
   }),
   message: z
     .string()
-    .min(20, "Décrivez votre besoin en au moins 20 caractères."),
+    .min(20, "Décrivez votre besoin en au moins 20 caractères.")
+    .max(5000, "Votre message est trop long (5000 caractères maximum)."),
+  website: z.string().optional(),
 });
 
 type ContactValues = z.infer<typeof contactSchema>;
@@ -56,6 +58,7 @@ export function ContactForm() {
       company: "",
       subject: "Site web",
       message: "",
+      website: "",
     },
   });
 
@@ -88,6 +91,18 @@ export function ContactForm() {
       noValidate
       className="grid grid-cols-1 gap-5 sm:grid-cols-2"
     >
+      {/* Honeypot anti-spam : invisible pour les humains, rempli par les bots. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="website">Ne pas remplir ce champ</label>
+        <input
+          id="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
+
       <Field
         label="Nom complet"
         htmlFor="name"

@@ -4,7 +4,7 @@
  */
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vcomputer26.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vcomputer26.com";
 
 export const siteName = "vcomputer26";
 export const siteTagline = "Your Vision, Our Innovation";
