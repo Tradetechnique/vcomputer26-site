@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { getSortedArticles } from "@/lib/articles";
+import { getSortedProjects } from "@/lib/projects";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 import { Hero } from "@/components/hero";
@@ -10,6 +13,8 @@ import { ContactForm } from "@/components/contact-form";
 import { DecorativeGrid } from "@/components/decorative-grid";
 import { FloatingOrbs } from "@/components/floating-orbs";
 import { JsonLd } from "@/components/json-ld";
+import { ProjectTeaser } from "@/components/project-card";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = {
@@ -25,6 +30,7 @@ const stats = [
 
 export default function HomePage() {
   const articles = getSortedArticles();
+  const latestProjects = getSortedProjects().slice(0, 3);
   const services = articles.map((a) => ({
     title: a.title,
     description: a.description,
@@ -82,6 +88,37 @@ export default function HomePage() {
             </p>
           </div>
           <ServicesGrid services={services} />
+        </AnimatedSection>
+      </section>
+
+      {/* Dernières réalisations */}
+      <section id="realisations" className="relative scroll-mt-24">
+        <DecorativeGrid />
+        <AnimatedSection className="container relative mx-auto px-6 py-20 sm:py-28">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Dernières <span className="gradient-text">réalisations</span>
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Des projets concrets, conçus, développés et déployés pour nos
+              clients — et pour nous-mêmes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {latestProjects.map((project) => (
+              <ProjectTeaser key={project.slug} project={project} />
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/portfolio">
+                Voir tout le portfolio
+                <ArrowRight className="ml-1.5 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </AnimatedSection>
       </section>
 

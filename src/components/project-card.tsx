@@ -1,13 +1,11 @@
 import Image from "next/image";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 
-import { formatStartDate, type Project } from "@/lib/projects";
+import { CATEGORIES, formatStartDate, type Project } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-
-interface ProjectCardProps {
-  project: Project;
-}
 
 /** Initiales du titre pour le visuel de remplacement (max 2 lettres). */
 function initials(title: string): string {
@@ -19,55 +17,99 @@ function initials(title: string): string {
     .join("");
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+/**
+ * Visuel d'un projet : screenshot (plein cadre, entier ou dans un cadre de
+ * téléphone selon le projet), ou placeholder généré à partir des initiales.
+ * Le parent doit être positionné (relative) et définir les dimensions.
+ */
+function ProjectImage({
+  project,
+  sizes,
+}: {
+  project: Project;
+  sizes: string;
+}) {
+  if (!project.image) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/20 via-background to-violet-500/20"
+      >
+        <span className="font-display text-5xl font-bold gradient-text opacity-70">
+          {initials(project.title)}
+        </span>
+      </div>
+    );
+  }
+
+  if (project.frame === "phone") {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/15 via-background to-violet-500/15 py-4">
+        <div className="relative h-44 w-[5.4rem] overflow-hidden rounded-[1.1rem] border-[3px] border-white/25 shadow-lg shadow-black/40 transition-transform duration-500 group-hover:scale-105">
+          <Image
+            src={project.image}
+            alt={`Aperçu de l'application ${project.title}`}
+            fill
+            sizes="96px"
+            className="object-cover object-top"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={project.image}
+      alt={`Aperçu du projet ${project.title}`}
+      fill
+      sizes={sizes}
+      className={cn(
+        "transition-transform duration-500 group-hover:scale-105",
+        project.imageFit === "contain" ? "object-contain p-2" : "object-cover",
+      )}
+    />
+  );
+}
+
+function imageBgStyle(project: Project) {
+  return project.imageFit === "contain" && project.imageBg
+    ? { backgroundColor: project.imageBg }
+    : undefined;
+}
+
+export function ProjectCard({ project }: { project: Project }) {
   const dateLabel = formatStartDate(project.startDate);
+  const category = CATEGORIES[project.category];
 
   return (
     <Card className="group overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05] hover:-translate-y-1">
       <article className="flex flex-col sm:flex-row">
-        {/* Visuel : screenshot du projet, ou placeholder généré */}
         <div
           className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-72 sm:min-h-[13rem]"
-          style={
-            project.imageFit === "contain" && project.imageBg
-              ? { backgroundColor: project.imageBg }
-              : undefined
-          }
+          style={imageBgStyle(project)}
         >
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`Aperçu du projet ${project.title}`}
-              fill
-              sizes="(max-width: 640px) 100vw, 288px"
-              className={
-                project.imageFit === "contain"
-                  ? "object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-                  : "object-cover transition-transform duration-500 group-hover:scale-105"
-              }
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/20 via-background to-violet-500/20"
-            >
-              <span className="font-display text-5xl font-bold gradient-text opacity-70">
-                {initials(project.title)}
-              </span>
-            </div>
-          )}
+          <ProjectImage
+            project={project}
+            sizes="(max-width: 640px) 100vw, 288px"
+          />
         </div>
 
         {/* Contenu */}
         <div className="flex flex-1 flex-col p-6">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-            <time dateTime={project.startDate} className="capitalize">
-              {dateLabel}
-            </time>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Badge className={cn("border", category.badgeClass)}>
+              {category.label}
+            </Badge>
+            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+              <time dateTime={project.startDate} className="capitalize">
+                {dateLabel}
+              </time>
+            </span>
           </div>
 
-          <h2 className="mt-2 font-display text-xl font-semibold tracking-tight">
+          <h2 className="mt-3 font-display text-xl font-semibold tracking-tight">
             {project.url ? (
               <a
                 href={project.url}
@@ -94,8 +136,53 @@ export function ProjectCard({ project }: ProjectCardProps) {
               </Badge>
             ))}
           </div>
+
+          {project.service && (
+            <Link
+              href={project.service.url}
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sky-400 transition-colors hover:text-sky-300"
+            >
+              Service associé : {project.service.title}
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          )}
         </div>
       </article>
     </Card>
+  );
+}
+
+/**
+ * Version compacte pour la section « Dernières réalisations » de l'accueil :
+ * visuel + catégorie + titre, toute la carte pointe vers le portfolio.
+ */
+export function ProjectTeaser({ project }: { project: Project }) {
+  const category = CATEGORIES[project.category];
+
+  return (
+    <Link
+      href="/portfolio"
+      className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      <Card className="h-full overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05] hover:-translate-y-1">
+        <div
+          className="relative aspect-[16/9] w-full overflow-hidden"
+          style={imageBgStyle(project)}
+        >
+          <ProjectImage
+            project={project}
+            sizes="(max-width: 640px) 100vw, 400px"
+          />
+        </div>
+        <div className="p-5">
+          <Badge className={cn("border", category.badgeClass)}>
+            {category.label}
+          </Badge>
+          <h3 className="mt-3 font-display text-base font-semibold tracking-tight transition-colors group-hover:text-sky-300">
+            {project.title}
+          </h3>
+        </div>
+      </Card>
+    </Link>
   );
 }

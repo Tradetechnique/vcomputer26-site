@@ -8,17 +8,30 @@ interface PaginationProps {
   totalPages: number;
   /** Chemin de base, ex. "/portfolio". Page 1 = chemin nu, sinon ?page=N. */
   basePath: string;
+  /** Paramètres de requête à conserver dans les liens (ex. filtre actif). */
+  query?: Record<string, string | undefined>;
   className?: string;
 }
 
-function pageHref(basePath: string, page: number): string {
-  return page <= 1 ? basePath : `${basePath}?page=${page}`;
+function pageHref(
+  basePath: string,
+  page: number,
+  query?: Record<string, string | undefined>,
+): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined) params.set(key, value);
+  }
+  if (page > 1) params.set("page", String(page));
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
 }
 
 export function Pagination({
   currentPage,
   totalPages,
   basePath,
+  query,
   className,
 }: PaginationProps) {
   if (totalPages <= 1) return null;
@@ -35,7 +48,7 @@ export function Pagination({
     >
       {currentPage > 1 ? (
         <Link
-          href={pageHref(basePath, currentPage - 1)}
+          href={pageHref(basePath, currentPage - 1, query)}
           className={navButton}
           rel="prev"
         >
@@ -55,7 +68,7 @@ export function Pagination({
           return (
             <li key={page}>
               <Link
-                href={pageHref(basePath, page)}
+                href={pageHref(basePath, page, query)}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
                   "inline-flex h-10 w-10 items-center justify-center rounded-xl border text-sm transition-colors",
@@ -73,7 +86,7 @@ export function Pagination({
 
       {currentPage < totalPages ? (
         <Link
-          href={pageHref(basePath, currentPage + 1)}
+          href={pageHref(basePath, currentPage + 1, query)}
           className={navButton}
           rel="next"
         >

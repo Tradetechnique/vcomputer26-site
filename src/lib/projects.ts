@@ -13,12 +13,65 @@
  *   affichés). "YYYY-MM" est aussi accepté.
  */
 
+export type ProjectCategory = "web" | "ecommerce" | "mobile" | "odoo";
+
+/** Catégories affichées en badge et utilisées comme filtres. */
+export const CATEGORIES: Record<
+  ProjectCategory,
+  { label: string; badgeClass: string }
+> = {
+  web: {
+    label: "Site & plateforme web",
+    badgeClass: "border-sky-500/25 bg-sky-500/15 text-sky-300",
+  },
+  ecommerce: {
+    label: "E-commerce",
+    badgeClass: "border-amber-500/25 bg-amber-500/15 text-amber-300",
+  },
+  mobile: {
+    label: "Application mobile",
+    badgeClass: "border-violet-500/25 bg-violet-500/15 text-violet-300",
+  },
+  odoo: {
+    label: "Odoo & CRM",
+    badgeClass: "border-fuchsia-500/25 bg-fuchsia-500/15 text-fuchsia-300",
+  },
+};
+
+interface ServiceLink {
+  title: string;
+  url: string;
+}
+
+/** Pages services du site, pour relier chaque projet au service associé. */
+const services = {
+  siteWeb: {
+    title: "Développement site web pro",
+    url: "/articles/developpement-site-web-pro",
+  },
+  odoo: {
+    title: "Odoo installation & configuration",
+    url: "/articles/odoo-installation-configuration",
+  },
+  surMesure: {
+    title: "Software / CRM sur mesure",
+    url: "/articles/software-crm-sur-mesure",
+  },
+  marketplaces: {
+    title: "Marketplaces e-commerce",
+    url: "/articles/marketplaces-ecommerce",
+  },
+} satisfies Record<string, ServiceLink>;
+
 export interface Project {
   /** Identifiant unique (slug), utilisé comme clé React. */
   slug: string;
   title: string;
   description: string;
+  category: ProjectCategory;
   technologies: string[];
+  /** Page service du site correspondant à ce type de projet. */
+  service?: ServiceLink;
   /** Chemin dans /public (ex. "/portfolio/xxx.png") ou null. */
   image: string | null;
   /** Date de commencement du projet, format "YYYY-MM-DD" ou "YYYY-MM". */
@@ -31,6 +84,8 @@ export interface Project {
   imageFit?: "cover" | "contain";
   /** Couleur de fond derrière une image en "contain" (classe ou hex CSS). */
   imageBg?: string;
+  /** "phone" : affiche le screenshot dans un cadre de téléphone. */
+  frame?: "phone";
   /** Lien vers le projet en ligne (optionnel). */
   url?: string;
 }
@@ -42,17 +97,21 @@ const projects: Project[] = [
     slug: "catering-israel",
     title: "Votre traiteur à domicile",
     description:
-      "Marketplace multi-traiteurs de plats préparés pour Shabbat à Raanana (Israël) : boutiques indépendantes, commandes en ligne et interface trilingue hébreu / français / anglais avec affichage de droite à gauche.",
+      "Permettre aux traiteurs de Raanana (Israël) de vendre leurs plats de Shabbat en ligne : chaque traiteur dispose de sa propre boutique, les clients commandent en quelques clics — en hébreu, français ou anglais, avec affichage de droite à gauche.",
+    category: "ecommerce",
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "next-intl", "Turborepo"],
-    image: null,
+    service: services.marketplaces,
+    image: "/portfolio/catering.png",
     startDate: "2026-08-09",
   },
   {
     slug: "bazman-shabbat-watch",
     title: "Bazman — Shabbat Watch",
     description:
-      "Cadran de montre Wear OS et application compagnon Android : heure et date hébraïque, zmanim en temps réel, parasha de la semaine, alertes Shabbat et fêtes directement au poignet.",
+      "Consulter les horaires halakhiques sans sortir son téléphone : un cadran de montre Wear OS qui affiche zmanim en temps réel, date hébraïque, parasha de la semaine et alertes Shabbat et fêtes directement au poignet, avec son application compagnon Android.",
+    category: "mobile",
     technologies: ["Kotlin", "Wear OS", "Android"],
+    service: services.surMesure,
     image: "/portfolio/bazman.png",
     imageFit: "contain",
     imageBg: "#0a2a5a",
@@ -62,35 +121,45 @@ const projects: Project[] = [
     slug: "private-honors-mobile",
     title: "Private Honors — application mobile",
     description:
-      "Application mobile iOS et Android de la plateforme Private Honors : recherche et réservation d'hôtels aux tarifs membres, gestion du compte et des réservations depuis le téléphone.",
+      "Mettre les avantages membres dans la poche : recherche d'hôtels, réservation aux tarifs négociés et suivi des séjours depuis une application iOS et Android, sans repasser par l'ordinateur.",
+    category: "mobile",
     technologies: ["React Native", "Expo", "TypeScript"],
+    service: services.surMesure,
     image: "/portfolio/private-honors-mobile.png",
+    frame: "phone",
     startDate: "2026-08-01",
   },
   {
     slug: "mydeskiso-mobile",
     title: "MyDeskiso — application mobile",
     description:
-      "Déclinaison mobile de la plateforme MyDeskiso, embarquée en application native iOS et Android : pipeline de dossiers, notifications et travail en mobilité pour les courtiers.",
+      "Les courtiers travaillent rarement derrière un bureau : l'application native met le pipeline de dossiers et les notifications dans leur poche, pour faire avancer chaque deal où qu'ils soient.",
+    category: "mobile",
     technologies: ["Capacitor", "iOS", "Android", "TypeScript"],
+    service: services.surMesure,
     image: "/portfolio/mydeskiso-mobile.png",
+    frame: "phone",
     startDate: "2026-07-29",
   },
   {
     slug: "odoo-commercial",
     title: "Odoo Commercial",
     description:
-      "Application interne de suivi des commissions commerciales adossée à Odoo : attribution des clients aux commerciaux, règles de taux et calcul automatique des commissions à partir des factures et paiements Odoo.",
+      "Fini le calcul des commissions à la main : l'application attribue chaque client à son commercial, applique les règles de taux et calcule automatiquement les commissions à partir des factures et paiements Odoo — zéro ressaisie, zéro contestation.",
+    category: "odoo",
     technologies: ["Next.js", "Drizzle ORM", "PostgreSQL", "Odoo"],
-    image: null,
+    service: services.surMesure,
+    image: "/portfolio/odoo-commercial.png",
     startDate: "2026-07-27",
   },
   {
     slug: "victor-gourmet",
     title: "Victor Gourmet — e-commerce",
     description:
-      "Boutique en ligne d'épicerie fine (boutargue, mojama, anchois) : charte graphique, fiches produit, tunnel de commande et référencement naturel.",
+      "Donner à une épicerie fine (boutargue, mojama, anchois) une vitrine à la hauteur de ses produits : image de marque soignée, fiches produit qui donnent envie, commande simple et référencement naturel pour être trouvé sur Google.",
+    category: "ecommerce",
     technologies: ["Next.js", "TypeScript", "Drizzle ORM", "Tailwind CSS"],
+    service: services.siteWeb,
     image: "/portfolio/victor-gourmet.png",
     startDate: "2026-07-26",
     url: "https://victorgourmet.com",
@@ -99,8 +168,10 @@ const projects: Project[] = [
     slug: "private-honors",
     title: "Private Honors — plateforme de réservation",
     description:
-      "Plateforme de réservation d'hôtels à accès par abonnement : tarifs préférentiels réservés aux membres, catalogue mondial via l'API RateHawk, paiement en ligne, multilingue et multi-devises.",
+      "Faire profiter les membres de tarifs hôteliers normalement réservés aux professionnels : une plateforme à abonnement avec catalogue mondial d'hôtels via l'API RateHawk, réservation et paiement en ligne, en plusieurs langues et devises.",
+    category: "web",
     technologies: ["Next.js", "React", "Prisma", "Stripe", "RateHawk API"],
+    service: services.siteWeb,
     image: "/portfolio/private-honors.png",
     startDate: "2026-07-09",
     url: "https://hotels.privatehonors.com",
@@ -109,8 +180,10 @@ const projects: Project[] = [
     slug: "mydeskiso",
     title: "MyDeskiso — plateforme SaaS",
     description:
-      "Plateforme SaaS multi-tenant pour le financement d'entreprises (MCA) : de l'intake CRM à la souscription, au placement chez les funders et à la syndication, avec permissions fines et piste d'audit complète.",
+      "Remplacer le patchwork d'outils des courtiers en financement d'entreprises (MCA) par une seule plateforme : du premier contact CRM au dossier financé et syndiqué, chaque étape est tracée — les dossiers avancent plus vite, sans erreur de ressaisie.",
+    category: "web",
     technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel"],
+    service: services.surMesure,
     image: "/portfolio/mydeskiso.png",
     startDate: "2026-06-28",
     url: "https://www.mydeskiso.com",
@@ -119,8 +192,10 @@ const projects: Project[] = [
     slug: "site-vcomputer26",
     title: "Site vitrine vcomputer26",
     description:
-      "Conception et développement du site que vous êtes en train de visiter : identité visuelle, contenu SEO, formulaire de contact et déploiement continu sur Vercel.",
+      "Notre propre vitrine, conçue avec les mêmes exigences que pour un client : identité visuelle, contenu optimisé pour Google, formulaire de contact et mise en ligne continue — c'est le site que vous êtes en train de visiter.",
+    category: "web",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    service: services.siteWeb,
     image: "/portfolio/vcomputer26.png",
     startDate: "2026-05-13",
     url: "https://www.vcomputer26.com",
@@ -130,26 +205,36 @@ const projects: Project[] = [
     slug: "sfte-odoo",
     title: "Installation & configuration Odoo — SFTE",
     description:
-      "Installation et configuration complète d'Odoo pour SFTE France, distributeur de matériel thermique et énergétique : ventes, achats, gestion de stock et facturation, adaptés aux flux de l'entreprise.",
+      "Piloter toute l'activité au même endroit : ventes, achats, gestion de stock et facturation de SFTE France (distributeur de matériel thermique et énergétique) réunis dans un Odoo configuré sur mesure pour ses flux.",
+    category: "odoo",
     technologies: ["Odoo", "ERP", "CRM"],
+    service: services.odoo,
     image: "/portfolio/sfte.png",
     startDate: "2026-04",
     url: "https://sftefrance.fr",
   },
 ];
 
-/** Projets triés du plus récent au plus ancien. */
-export function getSortedProjects(): Project[] {
-  return [...projects].sort((a, b) => b.startDate.localeCompare(a.startDate));
+/** Projets triés du plus récent au plus ancien, filtrés par catégorie. */
+export function getSortedProjects(category?: ProjectCategory): Project[] {
+  return projects
+    .filter((p) => !category || p.category === category)
+    .sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
-export function getTotalPages(): number {
-  return Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
+export function getTotalPages(category?: ProjectCategory): number {
+  return Math.max(
+    1,
+    Math.ceil(getSortedProjects(category).length / PROJECTS_PER_PAGE),
+  );
 }
 
 /** Retourne les projets de la page demandée (1-indexée). */
-export function getProjectsPage(page: number): Project[] {
-  const sorted = getSortedProjects();
+export function getProjectsPage(
+  page: number,
+  category?: ProjectCategory,
+): Project[] {
+  const sorted = getSortedProjects(category);
   const start = (page - 1) * PROJECTS_PER_PAGE;
   return sorted.slice(start, start + PROJECTS_PER_PAGE);
 }
