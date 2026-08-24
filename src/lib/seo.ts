@@ -3,8 +3,10 @@
  * Tout est typé pour éviter les fautes et passer Rich Results Test.
  */
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vcomputer26.com";
+// URL canonique unique du site. Doit correspondre au domaine principal
+// configuré dans Vercel (www) — sinon canonicals et sitemap redirigent.
+// Volontairement en dur : la variable NEXT_PUBLIC_SITE_URL n'est plus lue.
+export const siteUrl = "https://www.vcomputer26.com";
 
 export const siteName = "vcomputer26";
 export const siteTagline = "Your Vision, Our Innovation";
