@@ -86,6 +86,8 @@ export interface Project {
   imageBg?: string;
   /** "phone" : affiche le screenshot dans un cadre de téléphone. */
   frame?: "phone";
+  /** Projet en cours : affiche un visuel « Projet en cours » (image ignorée). */
+  wip?: boolean;
   /** Lien vers le projet en ligne (optionnel). */
   url?: string;
 }
@@ -97,11 +99,12 @@ const projects: Project[] = [
     slug: "catering-israel",
     title: "Votre traiteur à domicile",
     description:
-      "Permettre aux traiteurs de Raanana (Israël) de vendre leurs plats de Shabbat en ligne : chaque traiteur dispose de sa propre boutique, les clients commandent en quelques clics — en hébreu, français ou anglais, avec affichage de droite à gauche.",
+      "Commander ses repas chez un traiteur sans téléphone ni allers-retours : une marketplace où chaque traiteur gère sa propre boutique en ligne, et où les clients composent leur commande en quelques clics dans une interface multilingue.",
     category: "ecommerce",
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "next-intl", "Turborepo"],
     service: services.marketplaces,
-    image: "/portfolio/catering.png",
+    image: null,
+    wip: true,
     startDate: "2026-08-09",
   },
   {

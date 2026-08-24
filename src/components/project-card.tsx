@@ -29,6 +29,26 @@ function ProjectImage({
   project: Project;
   sizes: string;
 }) {
+  if (project.wip) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-sky-500/20 via-background to-violet-500/20"
+      >
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-foreground/90">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-400" />
+          </span>
+          Projet en cours
+        </span>
+        <span className="text-xs text-muted-foreground">
+          Bientôt en ligne
+        </span>
+      </div>
+    );
+  }
+
   if (!project.image) {
     return (
       <div
