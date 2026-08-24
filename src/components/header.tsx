@@ -110,6 +110,12 @@ export function Header({ services = defaultServices }: HeaderProps) {
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
+          <Link
+            href="/portfolio"
+            className={cn(navigationMenuTriggerStyle(), "px-4")}
+          >
+            Portfolio
+          </Link>
           <Link href="/#contact" className={cn(navigationMenuTriggerStyle(), "px-4")}>
             Contact
           </Link>
@@ -153,9 +159,16 @@ export function Header({ services = defaultServices }: HeaderProps) {
                   </Link>
                 ))}
                 <Link
-                  href="/#contact"
+                  href="/portfolio"
                   onClick={() => setMobileOpen(false)}
                   className="mt-2 rounded-xl px-3 py-2 text-base font-medium hover:bg-white/5"
+                >
+                  Portfolio
+                </Link>
+                <Link
+                  href="/#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl px-3 py-2 text-base font-medium hover:bg-white/5"
                 >
                   Contact
                 </Link>

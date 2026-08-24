@@ -64,6 +64,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/portfolio" className="hover:text-sky-300 transition-colors">
+                  Portfolio
+                </Link>
+              </li>
+              <li>
                 <Link href="/mentions-legales" className="hover:text-sky-300 transition-colors">
                   Mentions légales
                 </Link>
