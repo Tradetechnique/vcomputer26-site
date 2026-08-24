@@ -8,7 +8,9 @@
  * - `image` : chemin d'un screenshot placé dans /public/portfolio
  *   (ex. "/portfolio/mon-projet.png"). Laisser `null` tant qu'il n'y a
  *   pas de visuel : un visuel de remplacement est généré automatiquement.
- * - `startDate` : mois de démarrage du projet, au format "YYYY-MM".
+ * - `startDate` : date de démarrage du projet, format "YYYY-MM-DD"
+ *   (le jour sert uniquement au tri ; seul le mois et l'année sont
+ *   affichés). "YYYY-MM" est aussi accepté.
  */
 
 export interface Project {
@@ -19,8 +21,16 @@ export interface Project {
   technologies: string[];
   /** Chemin dans /public (ex. "/portfolio/xxx.png") ou null. */
   image: string | null;
-  /** Mois de commencement du projet, format "YYYY-MM". */
+  /** Date de commencement du projet, format "YYYY-MM-DD" ou "YYYY-MM". */
   startDate: string;
+  /**
+   * "cover" (défaut) : l'image remplit le cadre, quitte à être rognée.
+   * "contain" : l'image est affichée en entier (logos, bannières larges) ;
+   * précise alors `imageBg` pour la couleur de fond derrière l'image.
+   */
+  imageFit?: "cover" | "contain";
+  /** Couleur de fond derrière une image en "contain" (classe ou hex CSS). */
+  imageBg?: string;
   /** Lien vers le projet en ligne (optionnel). */
   url?: string;
 }
@@ -29,59 +39,102 @@ export const PROJECTS_PER_PAGE = 5;
 
 const projects: Project[] = [
   {
-    slug: "site-vcomputer26",
-    title: "Site vitrine vcomputer26",
+    slug: "catering-israel",
+    title: "Votre traiteur à domicile",
     description:
-      "Conception et développement du site que vous êtes en train de visiter : identité visuelle, contenu SEO, formulaire de contact et déploiement continu sur Vercel.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      "Marketplace multi-traiteurs de plats préparés pour Shabbat à Raanana (Israël) : boutiques indépendantes, commandes en ligne et interface trilingue hébreu / français / anglais avec affichage de droite à gauche.",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "next-intl", "Turborepo"],
     image: null,
-    startDate: "2026-07",
-    url: "https://www.vcomputer26.com",
+    startDate: "2026-08-09",
+  },
+  {
+    slug: "bazman-shabbat-watch",
+    title: "Bazman — Shabbat Watch",
+    description:
+      "Cadran de montre Wear OS et application compagnon Android : heure et date hébraïque, zmanim en temps réel, parasha de la semaine, alertes Shabbat et fêtes directement au poignet.",
+    technologies: ["Kotlin", "Wear OS", "Android"],
+    image: "/portfolio/bazman.png",
+    imageFit: "contain",
+    imageBg: "#0a2a5a",
+    startDate: "2026-08-03",
+  },
+  {
+    slug: "private-honors-mobile",
+    title: "Private Honors — application mobile",
+    description:
+      "Application mobile iOS et Android de la plateforme Private Honors : recherche et réservation d'hôtels aux tarifs membres, gestion du compte et des réservations depuis le téléphone.",
+    technologies: ["React Native", "Expo", "TypeScript"],
+    image: "/portfolio/private-honors-mobile.png",
+    startDate: "2026-08-01",
+  },
+  {
+    slug: "mydeskiso-mobile",
+    title: "MyDeskiso — application mobile",
+    description:
+      "Déclinaison mobile de la plateforme MyDeskiso, embarquée en application native iOS et Android : pipeline de dossiers, notifications et travail en mobilité pour les courtiers.",
+    technologies: ["Capacitor", "iOS", "Android", "TypeScript"],
+    image: "/portfolio/mydeskiso-mobile.png",
+    startDate: "2026-07-29",
+  },
+  {
+    slug: "odoo-commercial",
+    title: "Odoo Commercial",
+    description:
+      "Application interne de suivi des commissions commerciales adossée à Odoo : attribution des clients aux commerciaux, règles de taux et calcul automatique des commissions à partir des factures et paiements Odoo.",
+    technologies: ["Next.js", "Drizzle ORM", "PostgreSQL", "Odoo"],
+    image: null,
+    startDate: "2026-07-27",
   },
   {
     slug: "victor-gourmet",
     title: "Victor Gourmet — e-commerce",
     description:
-      "Boutique en ligne d'épicerie fine : charte graphique, fiches produit, tunnel de commande et référencement naturel.",
-    technologies: ["E-commerce", "SEO", "Design"],
-    image: null,
-    startDate: "2026-05",
+      "Boutique en ligne d'épicerie fine (boutargue, mojama, anchois) : charte graphique, fiches produit, tunnel de commande et référencement naturel.",
+    technologies: ["Next.js", "TypeScript", "Drizzle ORM", "Tailwind CSS"],
+    image: "/portfolio/victor-gourmet.png",
+    startDate: "2026-07-26",
+    url: "https://victorgourmet.com",
   },
   {
-    slug: "exemple-odoo",
-    title: "Déploiement Odoo (exemple à remplacer)",
+    slug: "private-honors",
+    title: "Private Honors — plateforme de réservation",
     description:
-      "Installation et configuration d'Odoo pour une PME : CRM, facturation, inventaire et automatisation des flux. Remplace cette entrée par un vrai projet dans src/lib/projects.ts.",
-    technologies: ["Odoo", "Python", "PostgreSQL"],
-    image: null,
-    startDate: "2026-03",
+      "Plateforme de réservation d'hôtels à accès par abonnement : tarifs préférentiels réservés aux membres, catalogue mondial via l'API RateHawk, paiement en ligne, multilingue et multi-devises.",
+    technologies: ["Next.js", "React", "Prisma", "Stripe", "RateHawk API"],
+    image: "/portfolio/private-honors.png",
+    startDate: "2026-07-09",
+    url: "https://hotels.privatehonors.com",
   },
   {
-    slug: "exemple-gohighlevel",
-    title: "Pipeline GoHighLevel (exemple à remplacer)",
+    slug: "mydeskiso",
+    title: "MyDeskiso — plateforme SaaS",
     description:
-      "Mise en place d'un CRM GoHighLevel avec séquences de prospection automatisées, tracking des leads et tableaux de bord.",
-    technologies: ["GoHighLevel", "Automatisation", "CRM"],
-    image: null,
-    startDate: "2026-01",
+      "Plateforme SaaS multi-tenant pour le financement d'entreprises (MCA) : de l'intake CRM à la souscription, au placement chez les funders et à la syndication, avec permissions fines et piste d'audit complète.",
+    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel"],
+    image: "/portfolio/mydeskiso.png",
+    startDate: "2026-06-28",
+    url: "https://www.mydeskiso.com",
   },
   {
-    slug: "exemple-prestashop",
-    title: "Boutique PrestaShop (exemple à remplacer)",
+    slug: "site-vcomputer26",
+    title: "Site vitrine vcomputer26",
     description:
-      "Création d'une boutique PrestaShop complète : thème sur mesure, modules de paiement, synchronisation du catalogue.",
-    technologies: ["PrestaShop", "PHP", "MySQL"],
-    image: null,
-    startDate: "2025-11",
+      "Conception et développement du site que vous êtes en train de visiter : identité visuelle, contenu SEO, formulaire de contact et déploiement continu sur Vercel.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    image: "/portfolio/vcomputer26.png",
+    startDate: "2026-05-13",
+    url: "https://www.vcomputer26.com",
   },
   {
-    slug: "exemple-amazon-vendor",
-    title: "Compte Amazon Vendor (exemple à remplacer)",
+    // ⚠️ startDate estimée — remplace-la par le vrai mois de démarrage.
+    slug: "sfte-odoo",
+    title: "Installation & configuration Odoo — SFTE",
     description:
-      "Structuration d'un compte Amazon Vendor : fiches produit A+, gestion des commandes et optimisation des ventes.",
-    technologies: ["Amazon Vendor", "Marketplaces"],
-    image: null,
-    startDate: "2025-09",
+      "Installation et configuration complète d'Odoo pour SFTE France, distributeur de matériel thermique et énergétique : ventes, achats, gestion de stock et facturation, adaptés aux flux de l'entreprise.",
+    technologies: ["Odoo", "ERP", "CRM"],
+    image: "/portfolio/sfte.png",
+    startDate: "2026-04",
+    url: "https://sftefrance.fr",
   },
 ];
 
@@ -101,7 +154,7 @@ export function getProjectsPage(page: number): Project[] {
   return sorted.slice(start, start + PROJECTS_PER_PAGE);
 }
 
-/** "2026-07" → "juillet 2026" (sans dépendre du fuseau horaire). */
+/** "2026-07-26" ou "2026-07" → "juillet 2026" (sans dépendre du fuseau horaire). */
 export function formatStartDate(startDate: string): string {
   const [year, month] = startDate.split("-").map(Number);
   const label = new Intl.DateTimeFormat("fr-FR", {

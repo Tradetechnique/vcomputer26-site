@@ -26,14 +26,25 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Card className="group overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05] hover:-translate-y-1">
       <article className="flex flex-col sm:flex-row">
         {/* Visuel : screenshot du projet, ou placeholder généré */}
-        <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-72 sm:min-h-[13rem]">
+        <div
+          className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-72 sm:min-h-[13rem]"
+          style={
+            project.imageFit === "contain" && project.imageBg
+              ? { backgroundColor: project.imageBg }
+              : undefined
+          }
+        >
           {project.image ? (
             <Image
               src={project.image}
               alt={`Aperçu du projet ${project.title}`}
               fill
               sizes="(max-width: 640px) 100vw, 288px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className={
+                project.imageFit === "contain"
+                  ? "object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                  : "object-cover transition-transform duration-500 group-hover:scale-105"
+              }
             />
           ) : (
             <div
