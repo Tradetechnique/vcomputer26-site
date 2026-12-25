@@ -10,8 +10,10 @@ export const siteUrl = "https://www.vcomputer26.com";
 
 export const siteName = "vcomputer26";
 export const siteTagline = "Your Vision, Our Innovation";
+export const siteTitle =
+  "vcomputer26 — Conseil et intégration IA pour votre entreprise";
 export const siteDescription =
-  "vcomputer26 — solutions digitales sur mesure : sites web, e-commerce, Odoo, Amazon Vendor, CRM, GoHighLevel, IA et automatisation.";
+  "vcomputer26 met l’IA au travail dans votre entreprise : diagnostic, ingénieur déployé dans votre équipe, pilotage de projet et formation. E-commerce, marketplaces, Amazon, publicité, CRM, Odoo.";
 
 /**
  * Organisation (à mettre sur l'accueil).
@@ -28,11 +30,19 @@ export function organizationSchema() {
     logo: {
       "@type": "ImageObject",
       url: `${siteUrl}/logo.svg`,
-      width: 260,
+      width: 300,
       height: 300,
     },
     description: siteDescription,
     slogan: siteTagline,
+    knowsAbout: [
+      "Intégration de l’intelligence artificielle en entreprise",
+      "Automatisation des processus métier",
+      "E-commerce et marketplaces",
+      "Amazon Vendor Central",
+      "Publicité en ligne",
+      "CRM et ERP Odoo",
+    ],
     // Ajoute ici tes réseaux sociaux pour renforcer la knowledge graph Google :
     // sameAs: [
     //   "https://www.linkedin.com/company/vcomputer26",
@@ -64,8 +74,8 @@ export function websiteSchema() {
 }
 
 /**
- * Service (à mettre sur chaque page article).
- * Indique à Google qu'on offre ce service spécifique.
+ * Service (à mettre sur chaque page d'expertise et sur les formats
+ * d'accompagnement). Indique à Google qu'on offre ce service spécifique.
  */
 export function serviceSchema(args: {
   name: string;

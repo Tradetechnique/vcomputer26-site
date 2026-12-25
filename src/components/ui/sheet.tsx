@@ -52,13 +52,15 @@ function Sheet({
 
 const SheetTrigger = React.forwardRef<
   HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean }
+  React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ onClick, children, ...props }, ref) => {
-  const { setOpen } = useSheet();
+  const { open, setOpen } = useSheet();
   return (
     <button
       ref={ref}
       type="button"
+      aria-haspopup="dialog"
+      aria-expanded={open}
       onClick={(e) => {
         onClick?.(e);
         setOpen(true);
@@ -93,15 +95,16 @@ const SheetClose = React.forwardRef<
 SheetClose.displayName = "SheetClose";
 
 const sheetVariants = cva(
-  "fixed z-50 gap-4 bg-background/95 backdrop-blur-xl border-white/10 shadow-2xl transition-all duration-300 ease-out",
+  "fixed z-50 flex flex-col overflow-y-auto overscroll-contain bg-tole text-encre animate-in duration-300 ease-out focus:outline-none",
   {
     variants: {
       side: {
-        top: "inset-x-0 top-0 border-b data-[state=closed]:-translate-y-full",
-        bottom: "inset-x-0 bottom-0 border-t data-[state=closed]:translate-y-full",
-        left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:-translate-x-full sm:max-w-sm",
+        top: "inset-x-0 top-0 max-h-dvh border-b border-encre/25 shadow-[0_16px_40px_-12px_hsl(var(--encre)/0.4)] slide-in-from-top",
+        bottom:
+          "inset-x-0 bottom-0 max-h-dvh border-t border-encre/25 shadow-[0_-16px_40px_-12px_hsl(var(--encre)/0.4)] slide-in-from-bottom",
+        left: "inset-y-0 left-0 h-dvh w-[88%] border-r border-encre/25 shadow-[16px_0_40px_-12px_hsl(var(--encre)/0.4)] slide-in-from-left sm:max-w-sm",
         right:
-          "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:translate-x-full sm:max-w-sm",
+          "inset-y-0 right-0 h-dvh w-[88%] border-l border-encre/25 shadow-[-16px_0_40px_-12px_hsl(var(--encre)/0.4)] slide-in-from-right sm:max-w-sm",
       },
     },
     defaultVariants: {
@@ -110,44 +113,96 @@ const sheetVariants = cva(
   },
 );
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 interface SheetContentProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof sheetVariants> {}
 
-const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
-  ({ side = "right", className, children, ...props }, ref) => {
-    const { open, setOpen } = useSheet();
-    if (!open) return null;
-    return (
-      <>
-        <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+/**
+ * Panneau latéral modal : Échap pour fermer, focus retenu dans le panneau,
+ * défilement de la page bloqué, focus rendu au bouton d'ouverture à la fermeture.
+ */
+function SheetContent({
+  side = "right",
+  className,
+  children,
+  ...props
+}: SheetContentProps) {
+  const { open, setOpen } = useSheet();
+  const panelRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    const previous = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (e.shiftKey && (active === first || active === panelRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previous?.focus();
+    };
+  }, [open, setOpen]);
+
+  if (!open) return null;
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-40 bg-encre/55 animate-in fade-in-0 duration-200"
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
+        className={cn(sheetVariants({ side: side as SheetSide }), "p-6", className)}
+        {...props}
+      >
+        <button
+          type="button"
           onClick={() => setOpen(false)}
-          aria-hidden="true"
-        />
-        <div
-          ref={ref}
-          role="dialog"
-          aria-modal="true"
-          data-state="open"
-          className={cn(sheetVariants({ side: side as SheetSide }), "p-6", className)}
-          {...props}
+          className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-md text-encre transition-colors hover:bg-encre/10"
+          aria-label="Fermer le menu"
         >
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100"
-            aria-label="Fermer"
-          >
-            <X className="h-4 w-4" />
-          </button>
-          {children}
-        </div>
-      </>
-    );
-  },
-);
-SheetContent.displayName = "SheetContent";
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+        {children}
+      </div>
+    </>
+  );
+}
 
 const SheetHeader = ({
   className,
@@ -164,11 +219,7 @@ const SheetTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, ...props }, ref) => (
-  <h2
-    ref={ref}
-    className={cn("font-display text-lg font-semibold text-foreground", className)}
-    {...props}
-  />
+  <h2 ref={ref} className={cn("t-sous-titre", className)} {...props} />
 ));
 SheetTitle.displayName = "SheetTitle";
 

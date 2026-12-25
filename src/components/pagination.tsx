@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -27,6 +27,9 @@ function pageHref(
   return qs ? `${basePath}?${qs}` : basePath;
 }
 
+const bouton =
+  "t-bouton inline-flex h-11 items-center justify-center gap-1.5 rounded-md border-[1.5px] border-encre px-3.5 text-[0.95rem] transition-colors";
+
 export function Pagination({
   currentPage,
   totalPages,
@@ -38,31 +41,32 @@ export function Pagination({
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
-  const navButton =
-    "inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-sm transition-colors hover:bg-white/[0.08] hover:text-sky-300";
-
   return (
     <nav
-      aria-label="Pagination du portfolio"
+      aria-label="Pages des cas clients"
       className={cn("flex items-center justify-center gap-2", className)}
     >
       {currentPage > 1 ? (
         <Link
           href={pageHref(basePath, currentPage - 1, query)}
-          className={navButton}
+          className={cn(bouton, "hover:bg-encre hover:text-fiche-blanc")}
           rel="prev"
         >
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">Précédent</span>
+          <span className="sr-only sm:hidden">Page précédente</span>
         </Link>
       ) : (
-        <span className={cn(navButton, "pointer-events-none opacity-40")}>
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        <span
+          aria-disabled="true"
+          className={cn(bouton, "border-encre/35 text-encre/45")}
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">Précédent</span>
         </span>
       )}
 
-      <ul className="flex items-center gap-1.5">
+      <ul className="flex items-center gap-2">
         {pages.map((page) => {
           const isCurrent = page === currentPage;
           return (
@@ -70,11 +74,13 @@ export function Pagination({
               <Link
                 href={pageHref(basePath, page, query)}
                 aria-current={isCurrent ? "page" : undefined}
+                aria-label={`Page ${page}`}
                 className={cn(
-                  "inline-flex h-10 w-10 items-center justify-center rounded-xl border text-sm transition-colors",
+                  bouton,
+                  "w-11 px-0",
                   isCurrent
-                    ? "border-transparent bg-gradient-to-r from-sky-500 to-violet-500 font-semibold text-white"
-                    : "border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:text-sky-300",
+                    ? "bg-encre text-fiche-blanc"
+                    : "hover:bg-encre hover:text-fiche-blanc",
                 )}
               >
                 {page}
@@ -87,16 +93,20 @@ export function Pagination({
       {currentPage < totalPages ? (
         <Link
           href={pageHref(basePath, currentPage + 1, query)}
-          className={navButton}
+          className={cn(bouton, "hover:bg-encre hover:text-fiche-blanc")}
           rel="next"
         >
           <span className="hidden sm:inline">Suivant</span>
-          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only sm:hidden">Page suivante</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       ) : (
-        <span className={cn(navButton, "pointer-events-none opacity-40")}>
+        <span
+          aria-disabled="true"
+          className={cn(bouton, "border-encre/35 text-encre/45")}
+        >
           <span className="hidden sm:inline">Suivant</span>
-          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
       )}
     </nav>

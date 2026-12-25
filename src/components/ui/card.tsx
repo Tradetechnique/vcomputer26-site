@@ -2,18 +2,12 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+/** Feuille blanche : surface de lecture posée sur la tôle. */
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md text-card-foreground shadow-xl shadow-black/20",
-      className,
-    )}
-    {...props}
-  />
+  <div ref={ref} className={cn("feuille", className)} {...props} />
 ));
 Card.displayName = "Card";
 
@@ -33,14 +27,7 @@ const CardTitle = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "font-display text-xl font-semibold leading-tight tracking-tight",
-      className,
-    )}
-    {...props}
-  />
+  <div ref={ref} className={cn("t-sous-titre", className)} {...props} />
 ));
 CardTitle.displayName = "CardTitle";
 
@@ -50,7 +37,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
+    className={cn("text-[0.95rem] text-encre/80", className)}
     {...props}
   />
 ));

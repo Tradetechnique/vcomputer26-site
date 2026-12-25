@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Menu } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Menu } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+import type { DomainNavGroup } from "@/lib/domains";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/logo";
+import { Signature } from "@/components/logo";
 import {
   Sheet,
   SheetContent,
@@ -25,171 +25,194 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 
-interface ServiceLink {
-  title: string;
-  url: string;
-}
-
 export interface HeaderProps {
-  services?: ServiceLink[];
+  /** Les expertises rangées par métier, calculées côté serveur. */
+  domaines: DomainNavGroup[];
 }
 
-const defaultServices: ServiceLink[] = [
-  { title: "Google Ads & réseaux sociaux", url: "/articles/google-ads-reseaux-sociaux" },
-  { title: "Développement site web pro", url: "/articles/developpement-site-web-pro" },
-  { title: "Odoo installation & configuration", url: "/articles/odoo-installation-configuration" },
-  { title: "PrestaShop & WordPress", url: "/articles/prestashop-wordpress" },
-  { title: "Amazon Vendor", url: "/articles/amazon-vendor" },
-  { title: "Marketplaces e-commerce", url: "/articles/marketplaces-ecommerce" },
-  { title: "Software / CRM sur mesure", url: "/articles/software-crm-sur-mesure" },
-  { title: "GoHighLevel CRM", url: "/articles/gohighlevel-crm-prospection" },
-  { title: "Outils IA & intégration", url: "/articles/outils-ia-integration" },
-];
+const CTA = "Demander un diagnostic";
 
-export function Header({ services = defaultServices }: HeaderProps) {
-  const { scrollY } = useScroll();
-  const bgOpacity = useTransform(scrollY, [0, 80], [0, 0.85]);
-  const blur = useTransform(scrollY, [0, 80], [0, 16]);
-  const padding = useTransform(scrollY, [0, 80], [16, 10]);
+export function Header({ domaines }: HeaderProps) {
+  const pathname = usePathname();
+  const [menuOuvert, setMenuOuvert] = React.useState(false);
+  const fermer = () => setMenuOuvert(false);
 
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const courant = (chemin: string) =>
+    pathname === chemin || pathname.startsWith(`${chemin}/`)
+      ? ("page" as const)
+      : undefined;
 
   return (
-    <motion.header
-      style={{
-        backgroundColor: useTransform(
-          bgOpacity,
-          (v) => `hsla(240, 14%, 4%, ${v})`,
-        ),
-        backdropFilter: useTransform(blur, (v) => `blur(${v}px)`),
-        paddingTop: padding,
-        paddingBottom: padding,
-      }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/0 transition-colors"
-    >
-      <div className="container mx-auto flex items-center justify-between px-6">
+    <header className="sticky top-0 z-50 border-b border-encre/20 bg-tole">
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 group transition-transform hover:scale-105"
-          aria-label="vcomputer26 — Accueil"
+          aria-label="vcomputer26, retour à l’accueil"
+          className="rounded-md"
         >
-          <Logo size={36} idSuffix="header" className="drop-shadow-[0_0_12px_rgba(34,211,238,0.25)]" />
-          <span className="font-display text-lg font-semibold tracking-tight">
-            vcomputer26
-          </span>
+          <Signature />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-2">
-          <Link
-            href="/"
-            className={cn(navigationMenuTriggerStyle(), "px-4")}
+        <div className="flex items-center gap-2">
+          {/* Navigation : écrans larges */}
+          <NavigationMenu
+            aria-label="Navigation principale"
+            className="hidden lg:flex"
           >
-            Accueil
-          </Link>
-          <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+                <NavigationMenuLink asChild>
+                  <Link
+                    href="/accompagnement"
+                    aria-current={courant("/accompagnement")}
+                    className={navigationMenuTriggerStyle()}
+                  >
+                    Accompagnement
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuTrigger aria-current={courant("/articles")}>
+                  Expertises
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[420px] gap-1 p-3 sm:w-[480px] sm:grid-cols-2">
-                    {services.map((s) => (
-                      <li key={s.url}>
-                        <NavigationMenuLink asChild>
-                          <Link
-                            href={s.url}
-                            className="block rounded-xl px-3 py-2 text-sm hover:bg-white/5 focus:bg-white/5 focus:outline-none"
-                          >
-                            {s.title}
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="w-[52rem] max-w-[calc(100vw-5rem)] p-6">
+                    <div className="grid grid-cols-4 gap-6">
+                      {domaines.map((domaine) => (
+                        <div key={domaine.key}>
+                          <p className="t-label border-b border-encre/25 pb-2 text-encre/75">
+                            {domaine.label}
+                          </p>
+                          <ul className="mt-2 flex flex-col">
+                            {domaine.links.map((lien) => (
+                              <li key={lien.url}>
+                                <NavigationMenuLink asChild>
+                                  <Link
+                                    href={lien.url}
+                                    className="-mx-2 block rounded-sm px-2 py-1.5 text-[0.95rem] font-semibold leading-snug chasse-action hover:bg-encre/10"
+                                  >
+                                    {lien.title}
+                                  </Link>
+                                </NavigationMenuLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <NavigationMenuLink asChild>
+                      <Link
+                        href="/articles"
+                        className="mt-5 inline-flex items-center gap-1.5 text-[0.95rem] font-bold underline decoration-cavalier decoration-2 underline-offset-4 chasse-action hover:text-cavalier-fonce"
+                      >
+                        Toutes les expertises
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </NavigationMenuLink>
+                  </div>
                 </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link
+                    href="/portfolio"
+                    aria-current={courant("/portfolio")}
+                    className={navigationMenuTriggerStyle()}
+                  >
+                    Cas clients
+                  </Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
-          <Link
-            href="/portfolio"
-            className={cn(navigationMenuTriggerStyle(), "px-4")}
-          >
-            Portfolio
-          </Link>
-          <Link href="/#contact" className={cn(navigationMenuTriggerStyle(), "px-4")}>
-            Contact
-          </Link>
-          <Button variant="gradient" size="sm" asChild className="ml-2">
-            <Link href="/#contact">Démarrer un projet</Link>
-          </Button>
-        </nav>
 
-        {/* Mobile menu */}
-        <div className="md:hidden">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              aria-label="Ouvrir le menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-sm transition-colors hover:bg-white/[0.06]"
-            >
-              <Menu className="h-5 w-5" />
-            </SheetTrigger>
-            <SheetContent side="right">
-              <SheetHeader>
-                <SheetTitle>Menu</SheetTitle>
-              </SheetHeader>
-              <div className="mt-8 flex flex-col gap-1">
-                <Link
-                  href="/"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2 text-base font-medium hover:bg-white/5"
+          {/* À l'encre : le rouge reste au bouton d'action de la page elle-même. */}
+          <Button
+            asChild
+            variant="secondary"
+            className="ml-2 hidden sm:inline-flex"
+          >
+            <Link href="/#contact">{CTA}</Link>
+          </Button>
+
+          {/* Navigation : téléphones et tablettes */}
+          <div className="lg:hidden">
+            <Sheet open={menuOuvert} onOpenChange={setMenuOuvert}>
+              <SheetTrigger
+                aria-label="Ouvrir le menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border-[1.5px] border-encre text-encre transition-colors hover:bg-encre hover:text-fiche-blanc"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </SheetTrigger>
+              <SheetContent side="right" aria-label="Menu">
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                </SheetHeader>
+
+                <nav
+                  aria-label="Navigation principale"
+                  className="mt-6 flex flex-col"
                 >
-                  Accueil
-                </Link>
-                <div className="mt-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Services
-                </div>
-                {services.map((s) => (
                   <Link
-                    key={s.url}
-                    href={s.url}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm hover:bg-white/5"
+                    href="/accompagnement"
+                    onClick={fermer}
+                    aria-current={courant("/accompagnement")}
+                    className="border-b border-encre/20 py-3 text-xl font-extrabold chasse-titre"
                   >
-                    {s.title}
+                    Accompagnement
                   </Link>
-                ))}
-                <Link
-                  href="/portfolio"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-2 rounded-xl px-3 py-2 text-base font-medium hover:bg-white/5"
-                >
-                  Portfolio
-                </Link>
-                <Link
-                  href="/#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2 text-base font-medium hover:bg-white/5"
-                >
-                  Contact
-                </Link>
-                <Button
-                  variant="gradient"
-                  size="lg"
-                  asChild
-                  className="mt-4"
-                >
+
+                  <div className="border-b border-encre/20 py-3">
+                    <Link
+                      href="/articles"
+                      onClick={fermer}
+                      aria-current={courant("/articles")}
+                      className="text-xl font-extrabold chasse-titre"
+                    >
+                      Expertises
+                    </Link>
+                    {domaines.map((domaine) => (
+                      <div key={domaine.key} className="mt-4">
+                        <p className="t-label text-encre/75">{domaine.label}</p>
+                        <ul className="mt-1 flex flex-col">
+                          {domaine.links.map((lien) => (
+                            <li key={lien.url}>
+                              <Link
+                                href={lien.url}
+                                onClick={fermer}
+                                className="block py-1.5 text-[1.0625rem] font-semibold chasse-action"
+                              >
+                                {lien.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
                   <Link
-                    href="/#contact"
-                    onClick={() => setMobileOpen(false)}
+                    href="/portfolio"
+                    onClick={fermer}
+                    aria-current={courant("/portfolio")}
+                    className="border-b border-encre/20 py-3 text-xl font-extrabold chasse-titre"
                   >
-                    Démarrer un projet
+                    Cas clients
+                  </Link>
+                </nav>
+
+                <Button asChild size="lg" className="mt-8 w-full shrink-0">
+                  <Link href="/#contact" onClick={fermer}>
+                    {CTA}
                   </Link>
                 </Button>
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

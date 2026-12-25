@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T12:52:44Z",
+  "title": "Design System: vcomputer26",
+  "extensions": {
+    "colorMeta": {
+      "tole": {
+        "role": "neutral",
+        "displayName": "Tôle",
+        "canonical": "oklch(89.8% 0.007 248)",
+        "hex": "#DADEE2",
+        "tonalRamp": [
+          "#090B0E",
+          "#24272A",
+          "#404346",
+          "#606467",
+          "#83878A",
+          "#A7ABAF",
+          "#CDD1D5",
+          "#EBEFF3"
+        ]
+      },
+      "encre": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "oklch(20.9% 0.011 268)",
+        "hex": "#16181D",
+        "tonalRamp": [
+          "#090B10",
+          "#24262C",
+          "#404248",
+          "#61636A",
+          "#83868D",
+          "#A8ABB2",
+          "#CED1D8",
+          "#EBEEF6"
+        ]
+      },
+      "fiche-blanc": {
+        "role": "neutral",
+        "displayName": "Papier blanc",
+        "canonical": "oklch(98.8% 0.004 106)",
+        "hex": "#FBFBF9",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#272725",
+          "#424240",
+          "#636361",
+          "#868684",
+          "#ABABA8",
+          "#D1D1CE",
+          "#EFEFEC"
+        ]
+      },
+      "fiche-jaune": {
+        "role": "secondary",
+        "displayName": "Papier jaune",
+        "canonical": "oklch(88.0% 0.174 93)",
+        "hex": "#FFD324",
+        "tonalRamp": [
+          "#0F0B00",
+          "#2F2501",
+          "#514100",
+          "#776102",
+          "#A08305",
+          "#CBA70B",
+          "#F8CD12",
+          "#FEEEBA"
+        ]
+      },
+      "fiche-bleu": {
+        "role": "secondary",
+        "displayName": "Papier bleu",
+        "canonical": "oklch(73.5% 0.125 241)",
+        "hex": "#56B3F0",
+        "tonalRamp": [
+          "#000D18",
+          "#012941",
+          "#04476B",
+          "#076A9D",
+          "#2D8ECA",
+          "#58B4F2",
+          "#A6D8FD",
+          "#E0F1FE"
+        ]
+      },
+      "fiche-rose": {
+        "role": "secondary",
+        "displayName": "Papier rose",
+        "canonical": "oklch(77.9% 0.140 1)",
+        "hex": "#FF8FB2",
+        "tonalRamp": [
+          "#1D000A",
+          "#4C0124",
+          "#78103E",
+          "#9F395F",
+          "#C85E82",
+          "#F183A6",
+          "#FEBCCE",
+          "#FDE8ED"
+        ]
+      },
+      "fiche-vert": {
+        "role": "secondary",
+        "displayName": "Papier vert",
+        "canonical": "oklch(76.1% 0.143 154)",
+        "hex": "#5CCC87",
+        "tonalRamp": [
+          "#001004",
+          "#012F16",
+          "#01502A",
+          "#097741",
+          "#269E5D",
+          "#55C580",
+          "#7EECA6",
+          "#C6FFD7"
+        ]
+      },
+      "fiche-gris": {
+        "role": "neutral",
+        "displayName": "Papier gris",
+        "canonical": "oklch(81.9% 0.009 248)",
+        "hex": "#BFC4CA",
+        "tonalRamp": [
+          "#080C0F",
+          "#23272B",
+          "#3F4347",
+          "#5F6468",
+          "#82878C",
+          "#A6ABB1",
+          "#CCD2D7",
+          "#EAEFF5"
+        ]
+      },
+      "cavalier": {
+        "role": "primary",
+        "displayName": "Rouge cavalier",
+        "canonical": "oklch(58.4% 0.207 32)",
+        "hex": "#DB331A",
+        "tonalRamp": [
+          "#1E0100",
+          "#4D0600",
+          "#7D1202",
+          "#B71C01",
+          "#E84228",
+          "#FF8069",
+          "#FEC0B3",
+          "#FEE9E5"
+        ]
+      },
+      "cavalier-fonce": {
+        "role": "primary",
+        "displayName": "Rouge cavalier foncé",
+        "canonical": "oklch(50.5% 0.180 32)",
+        "hex": "#B52812",
+        "tonalRamp": [
+          "#1D0100",
+          "#4C0801",
+          "#7E1001",
+          "#B3250F",
+          "#DD503A",
+          "#FE816B",
+          "#FDC0B4",
+          "#FFE9E4"
+        ]
+      },
+      "stylo": {
+        "role": "tertiary",
+        "displayName": "Bleu stylo",
+        "canonical": "oklch(36.8% 0.175 266)",
+        "hex": "#142F99",
+        "tonalRamp": [
+          "#010134",
+          "#06077A",
+          "#17339D",
+          "#3458C5",
+          "#547EEF",
+          "#84A8FE",
+          "#BCD1FE",
+          "#E7EFFF"
+        ]
+      },
+      "erreur": {
+        "role": "neutral",
+        "displayName": "Rouge d'erreur",
+        "canonical": "oklch(39.8% 0.136 32)",
+        "hex": "#811E0E",
+        "tonalRamp": [
+          "#1D0100",
+          "#4C0801",
+          "#7B1708",
+          "#A23E2E",
+          "#CB6350",
+          "#F48874",
+          "#FDC0B4",
+          "#FFE9E4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Gris de fond d'image",
+        "canonical": "oklch(84.3% 0.009 248)",
+        "hex": "#C7CCD1",
+        "tonalRamp": [
+          "#080C0F",
+          "#23272B",
+          "#3F4347",
+          "#5F6468",
+          "#82878B",
+          "#A6ABB0",
+          "#CCD2D7",
+          "#EAEFF4"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Blanc sur rouge",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "hex": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ABABAB",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Le titre d'une page."
+      },
+      "display-affiche": {
+        "displayName": "Display affiche",
+        "purpose": "Le titre de l'accueil, sur toute la largeur de trois rails."
+      },
+      "titre": {
+        "displayName": "Titre",
+        "purpose": "Le titre d'une section, et celui d'une page d'expertise."
+      },
+      "sous-titre": {
+        "displayName": "Sous-titre",
+        "purpose": "Étape de la méthode, titre de bloc."
+      },
+      "tete": {
+        "displayName": "Tête de fiche",
+        "purpose": "Ce qu'on lit sur une fiche de format restée dans sa fente. Capitales, lignes équilibrées."
+      },
+      "etiquette": {
+        "displayName": "Étiquette",
+        "purpose": "Le nom d'un rail. Capitales."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "L'intitulé pré-imprimé d'un champ. Capitales."
+      },
+      "chapo": {
+        "displayName": "Chapô",
+        "purpose": "Le paragraphe d'ouverture d'une page ou d'une section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant. Colonne de lecture de 58ch, soit environ 70 caractères par ligne."
+      },
+      "bouton": {
+        "displayName": "Bouton",
+        "purpose": "Boutons, liens d'action, liens de navigation."
+      },
+      "main": {
+        "displayName": "Manuscrit",
+        "purpose": "La parole du client, au stylo bleu : son problème de départ, ce qu'il se dit, ce qu'il saisit."
+      }
+    },
+    "shadows": [
+      {
+        "name": "fiche",
+        "value": "drop-shadow(0 1px 1px hsl(var(--encre) / 0.34)) drop-shadow(0 6px 8px hsl(var(--encre) / 0.1))",
+        "purpose": "Toute fiche T. En filter: drop-shadow pour suivre la silhouette en T."
+      },
+      {
+        "name": "papier",
+        "value": "0 1px 1px hsl(var(--encre) / 0.3), 0 10px 16px -8px hsl(var(--encre) / 0.3)",
+        "purpose": "Feuilles de lecture, cas clients, menu déroulant."
+      },
+      {
+        "name": "etiquette",
+        "value": "0 2px 4px -1px hsl(var(--encre) / 0.25)",
+        "purpose": "Étiquettes de rail."
+      },
+      {
+        "name": "cavalier",
+        "value": "drop-shadow(0 1px 1px hsl(var(--encre) / 0.35))",
+        "purpose": "Le cavalier posé sur une fiche."
+      },
+      {
+        "name": "panneau",
+        "value": "-16px 0 40px -12px hsl(var(--encre) / 0.4)",
+        "purpose": "Le menu mobile, qui arrive par la droite."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sortie",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Courbe des deux gestes : la fiche qui tombe dans sa fente (420 ms) et le tiroir qui s'ouvre (320 ms)."
+      },
+      {
+        "name": "fiche-tombe",
+        "value": "420ms, décalage de 55ms par fiche après 120ms",
+        "purpose": "Entrée des fiches du planning, une seule fois au chargement."
+      },
+      {
+        "name": "tiroir",
+        "value": "grid-template-rows 320ms",
+        "purpose": "Ouverture du corps d'une fiche tirée."
+      },
+      {
+        "name": "survol-fiche",
+        "value": "transform 160ms",
+        "purpose": "Une fiche cliquable remonte de 4px."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton d'action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'action qui fait avancer le dossier : demander un diagnostic, envoyer le formulaire. Un aplat rouge, un seul par écran.",
+      "html": "<button class=\"ds-btn-primary\">Demander un diagnostic</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-archivo), system-ui, sans-serif; font-stretch: 90%; font-weight: 700; font-size: 1rem; letter-spacing: 0.005em; display: inline-flex; align-items: center; justify-content: center; height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 4px; background: hsl(var(--cavalier)); color: #fff; cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-btn-primary:hover { background: hsl(var(--cavalier-fonce)); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid hsl(var(--encre)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Bouton à l'encre",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Le bouton de l'en-tête, visible sur toutes les pages, et les liens sortants des pages d'expertise. À l'encre pour laisser le rouge à l'action de la page.",
+      "html": "<button class=\"ds-btn-encre\">Demander un diagnostic</button>",
+      "css": ".ds-btn-encre { font-family: var(--font-archivo), system-ui, sans-serif; font-stretch: 90%; font-weight: 700; font-size: 1rem; letter-spacing: 0.005em; display: inline-flex; align-items: center; justify-content: center; height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 4px; background: hsl(var(--encre)); color: hsl(var(--fiche-blanc)); cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-btn-encre:hover { background: hsl(var(--encre) / 0.85); } .ds-btn-encre:active { transform: translateY(1px); } .ds-btn-encre:focus-visible { outline: 2px solid hsl(var(--encre)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Bouton contour",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Action secondaire, pagination, bouton du menu. S'inverse au survol.",
+      "html": "<button class=\"ds-btn-outline\">Parcourir les expertises <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-outline { font-family: var(--font-archivo), system-ui, sans-serif; font-stretch: 90%; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.25rem; border: 1.5px solid hsl(var(--encre)); border-radius: 4px; background: transparent; color: hsl(var(--encre)); cursor: pointer; transition: background-color 150ms, color 150ms, transform 150ms; } .ds-btn-outline:hover { background: hsl(var(--encre)); color: hsl(var(--fiche-blanc)); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid hsl(var(--encre)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Lien de texte",
+      "kind": "custom",
+      "description": "Lien dans le texte ou en fin de section : gras, souligné de rouge cavalier.",
+      "html": "<a class=\"ds-lien\" href=\"#\">Voir la méthode en détail <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-lien { font-family: var(--font-archivo), system-ui, sans-serif; font-stretch: 90%; font-weight: 700; display: inline-flex; align-items: center; gap: 0.375rem; color: hsl(var(--encre)); text-decoration: underline; text-decoration-color: hsl(var(--cavalier)); text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-lien:hover { color: hsl(var(--cavalier-fonce)); } .ds-lien:focus-visible { outline: 2px solid hsl(var(--encre)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Fiche T",
+      "kind": "card",
+      "refersTo": "fiche-tete",
+      "description": "L'unité du planning : une tête pleine largeur, un corps plus étroit. Le papier désigne le format (ici le jaune du diagnostic).",
+      "html": "<article class=\"ds-fiche\"><div class=\"ds-fiche-tete\"><h3 class=\"ds-fiche-titre\">Diagnostic IA &amp; métier</h3></div><div class=\"ds-fiche-corps\"><p class=\"ds-fiche-label\">Vous vous dites</p><p class=\"ds-fiche-main\">L'IA, on commence par où ?</p><p class=\"ds-fiche-texte\">On passe votre activité au crible et on vous remet une feuille de route.</p></div></article>",
+      "css": ".ds-fiche { --ds-papier: var(--fiche-jaune); display: flex; flex-direction: column; max-width: 20rem; color: hsl(var(--encre)); filter: drop-shadow(0 1px 1px hsl(var(--encre) / 0.34)) drop-shadow(0 6px 8px hsl(var(--encre) / 0.1)); transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-fiche:hover { transform: translateY(-4px); } .ds-fiche-tete { display: flex; align-items: center; min-height: 2.75rem; padding: 0.55rem 0.9rem; background: hsl(var(--ds-papier)); border-radius: 3px; } .ds-fiche-titre { font-family: var(--font-archivo), system-ui, sans-serif; margin: 0; font-stretch: 74%; font-weight: 800; font-size: 1.3rem; line-height: 1.06; letter-spacing: 0.012em; text-transform: uppercase; } .ds-fiche-corps { margin-inline: 0.625rem; padding: 1.05rem 1.05rem 1.3rem; background: hsl(var(--ds-papier)); border-top: 1px solid hsl(var(--encre) / 0.3); border-radius: 0 0 3px 3px; } .ds-fiche-label { font-family: var(--font-archivo), system-ui, sans-serif; margin: 0; font-stretch: 82%; font-weight: 700; font-size: 0.78rem; line-height: 1.2; letter-spacing: 0.075em; text-transform: uppercase; color: hsl(var(--encre) / 0.75); } .ds-fiche-main { font-family: var(--font-main), 'Segoe Print', 'Bradley Hand', cursive; margin: 0.5rem 0 0; font-size: 1.3rem; line-height: 1.2; color: hsl(var(--stylo)); } .ds-fiche-texte { font-family: var(--font-archivo), system-ui, sans-serif; margin: 1.25rem 0 0; font-size: 0.975rem; line-height: 1.375; }"
+    },
+    {
+      "name": "Fiche d'expertise",
+      "kind": "card",
+      "refersTo": "fiche-corps",
+      "description": "Une fiche tirée du planning des expertises : le nom imprimé en tête, le problème du client écrit à la main dans le corps, puis le lien. Toute la fiche est cliquable.",
+      "html": "<article class=\"ds-fx\"><div class=\"ds-fx-tete\"><h3 class=\"ds-fx-titre\">CRM de prospection GoHighLevel</h3></div><div class=\"ds-fx-corps\"><p class=\"ds-fx-main\">Nos prospects ne sont jamais relancés à temps</p><a class=\"ds-fx-lien\" href=\"#\">Lire la fiche <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div></article>",
+      "css": ".ds-fx { position: relative; display: flex; flex-direction: column; max-width: 19rem; color: hsl(var(--encre)); filter: drop-shadow(0 1px 1px hsl(var(--encre) / 0.34)) drop-shadow(0 6px 8px hsl(var(--encre) / 0.1)); transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-fx:hover, .ds-fx:focus-within { transform: translateY(-4px); } .ds-fx-tete { display: flex; align-items: center; min-height: 2.75rem; padding: 0.55rem 0.9rem; background: hsl(var(--fiche-blanc)); border-radius: 3px; } .ds-fx-titre { font-family: var(--font-archivo), system-ui, sans-serif; margin: 0; font-stretch: 82%; font-weight: 800; font-size: 1.1rem; line-height: 1.25; } .ds-fx-corps { margin-inline: 0.625rem; padding: 1.05rem 1.05rem 1.3rem; background: hsl(var(--fiche-blanc)); border-top: 1px solid hsl(var(--encre) / 0.3); border-radius: 0 0 3px 3px; } .ds-fx-main { font-family: var(--font-main), 'Segoe Print', 'Bradley Hand', cursive; margin: 0; font-size: 1.3rem; line-height: 1.2; color: hsl(var(--stylo)); } .ds-fx-lien { font-family: var(--font-archivo), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 1rem; font-stretch: 90%; font-weight: 700; font-size: 0.95rem; color: hsl(var(--encre)); text-decoration: underline; text-decoration-color: hsl(var(--cavalier)); text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-fx-lien::after { content: ''; position: absolute; inset: 0; } .ds-fx-lien:hover { color: hsl(var(--cavalier-fonce)); } .ds-fx-lien:focus-visible { outline: 2px solid hsl(var(--encre)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Étiquette de rail",
+      "kind": "chip",
+      "refersTo": "etiquette",
+      "description": "Nomme un rail (une étape, un métier) et sert de titre à la colonne. Variante encre pour opposer deux colonnes ou marquer le filtre actif des cas clients.",
+      "html": "<span class=\"ds-etiquette\"><span class=\"ds-etiquette-n\">2</span>Cadrage</span> <span class=\"ds-etiquette ds-etiquette--encre\">Ce qu'il faut lui apporter</span>",
+      "css": ".ds-etiquette { font-family: var(--font-archivo), system-ui, sans-serif; display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.45rem 0.75rem 0.4rem; background: hsl(var(--fiche-blanc)); border: 1px solid hsl(var(--encre) / 0.3); border-radius: 2px; box-shadow: 0 2px 4px -1px hsl(var(--encre) / 0.25); font-stretch: 74%; font-weight: 750; font-size: 0.875rem; line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(var(--encre)); } .ds-etiquette-n { color: hsl(var(--encre) / 0.6); } .ds-etiquette--encre { background: hsl(var(--encre)); border-color: hsl(var(--encre)); box-shadow: 0 2px 4px -1px hsl(var(--encre) / 0.4); color: hsl(var(--fiche-blanc)); }"
+    },
+    {
+      "name": "Champ à remplir",
+      "kind": "input",
+      "refersTo": "champ",
+      "description": "Un champ de la fiche jaune « Votre dossier » : intitulé imprimé, saisie au stylo bleu sur une ligne d'encre.",
+      "html": "<div class=\"ds-champ-fiche\"><label class=\"ds-champ-label\" for=\"ds-nom\">Nom</label><input class=\"ds-champ\" id=\"ds-nom\" type=\"text\" placeholder=\"Prénom et nom\" /></div>",
+      "css": ".ds-champ-fiche { max-width: 22rem; padding: 1.25rem; background: hsl(var(--fiche-jaune)); border-radius: 3px; } .ds-champ-label { font-family: var(--font-archivo), system-ui, sans-serif; display: block; margin-bottom: 0.375rem; font-stretch: 82%; font-weight: 700; font-size: 0.78rem; line-height: 1.2; letter-spacing: 0.075em; text-transform: uppercase; color: hsl(var(--encre)); } .ds-champ { font-family: var(--font-main), 'Segoe Print', 'Bradley Hand', cursive; display: block; width: 100%; padding: 0.4rem 0.5rem 0.3rem; background: hsl(0 0% 100% / 0.34); border: 0; border-bottom: 1.5px solid hsl(var(--encre) / 0.85); border-radius: 2px 2px 0 0; font-size: 1.3rem; line-height: 1.3; color: hsl(var(--stylo)); caret-color: hsl(var(--stylo)); transition: background-color 120ms ease-out, box-shadow 120ms ease-out; } .ds-champ::placeholder { font-family: var(--font-archivo), system-ui, sans-serif; font-size: 1rem; color: hsl(var(--encre) / 0.66); opacity: 1; } .ds-champ:hover { background: hsl(0 0% 100% / 0.5); } .ds-champ:focus-visible { outline: none; background: hsl(0 0% 100% / 0.72); border-bottom-color: hsl(var(--stylo)); box-shadow: 0 2.5px 0 hsl(var(--stylo)); }"
+    },
+    {
+      "name": "Tampon",
+      "kind": "custom",
+      "refersTo": "tampon",
+      "description": "En rouge foncé, il consigne une décision : le « bon pour accord » entre le cadrage et l'intégration. À l'encre, il constate un état : « projet en cours ».",
+      "html": "<span class=\"ds-tampon\">Bon pour accord</span> <span class=\"ds-tampon ds-tampon--encre\">Projet en cours</span>",
+      "css": ".ds-tampon { font-family: var(--font-archivo), system-ui, sans-serif; display: inline-block; padding: 0.35rem 0.7rem 0.3rem; border: 2px solid hsl(var(--cavalier-fonce)); border-radius: 3px; color: hsl(var(--cavalier-fonce)); font-stretch: 74%; font-weight: 800; font-size: 0.9375rem; line-height: 1.1; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; transform: rotate(-4deg); } .ds-tampon--encre { margin-left: 1.5rem; border-color: hsl(var(--encre)); color: hsl(var(--encre)); }"
+    },
+    {
+      "name": "Feuille",
+      "kind": "card",
+      "refersTo": "feuille",
+      "description": "Surface blanche de lecture pour un cas client ou un texte légal. Le problème de départ du client s'y écrit à la main.",
+      "html": "<article class=\"ds-feuille\"><p class=\"ds-feuille-main\">Les relances de devis tombaient à l'eau</p><p class=\"ds-feuille-titre\">Cabinet de services</p><p class=\"ds-feuille-texte\">Le secteur, puis ce qu'on a mis en place. Les outils viennent en dernier.</p></article>",
+      "css": ".ds-feuille { max-width: 24rem; padding: 1.5rem; background: hsl(var(--fiche-blanc)); border-radius: 4px; box-shadow: 0 1px 1px hsl(var(--encre) / 0.3), 0 10px 16px -8px hsl(var(--encre) / 0.3); color: hsl(var(--encre)); } .ds-feuille-main { font-family: var(--font-main), 'Segoe Print', 'Bradley Hand', cursive; margin: 0; font-size: 1.6rem; line-height: 1.15; color: hsl(var(--stylo)); } .ds-feuille-titre { font-family: var(--font-archivo), system-ui, sans-serif; margin: 0.5rem 0 0; font-stretch: 82%; font-weight: 800; font-size: 1.15rem; line-height: 1.25; } .ds-feuille-texte { font-family: var(--font-archivo), system-ui, sans-serif; margin: 0.5rem 0 0; font-size: 0.925rem; line-height: 1.55; color: hsl(var(--encre) / 0.8); }"
+    },
+    {
+      "name": "Lien de navigation",
+      "kind": "nav",
+      "description": "Lien de l'en-tête. Survol par un voile d'encre ; la page courante est soulignée d'un trait d'encre.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-lien\" href=\"#\" aria-current=\"page\">Accompagnement</a><a class=\"ds-nav-lien\" href=\"#\">Expertises</a><a class=\"ds-nav-lien\" href=\"#\">Cas clients</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.125rem; padding: 0.75rem; background: hsl(var(--tole)); } .ds-nav-lien { font-family: var(--font-archivo), system-ui, sans-serif; position: relative; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 0.875rem; border-radius: 4px; font-stretch: 90%; font-weight: 600; font-size: 0.975rem; color: hsl(var(--encre)); text-decoration: none; transition: background-color 150ms; } .ds-nav-lien:hover { background: hsl(var(--encre) / 0.1); } .ds-nav-lien[aria-current='page']::after { content: ''; position: absolute; left: 0.875rem; right: 0.875rem; bottom: 0.25rem; height: 2px; background: hsl(var(--encre)); } .ds-nav-lien:focus-visible { outline: 2px solid hsl(var(--encre)); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le planning mural à fiches T",
+    "overview": "Le site est le planning à fiches qu'on voit au mur d'un atelier ou d'un bureau d'études : une tôle gris clair rayée de fentes, des fiches cartonnées de couleur qu'on y glisse, des étiquettes en tête de rail, un cavalier rouge sur la fiche qui attend quelqu'un. Les problèmes du client y sont des fiches qu'on tire, pas des offres qu'on feuillette. Ce choix dit le métier : vcomputer26 ne vend pas un catalogue de prestations, il prend un dossier et le fait avancer d'étape en étape.\n\nDeux voix se partagent la page. L'imprimé (Archivo, plus ou moins condensé) est la voix de la méthode : titres, étiquettes, intitulés de fiche, texte courant. Le manuscrit (Kalam, au stylo bleu) est la voix du client : la phrase qu'il se dit, le problème de départ d'un cas ou d'une expertise, ce qu'il écrit dans le formulaire. Les quatre couleurs de papier ne décorent rien : chacune désigne un format d'accompagnement.\n\nLe ton est celui d'un outil de travail bien tenu : dense, lisible, sans effet. Pas de dégradé, pas de verre dépoli, pas de relief simulé, pas d'icône d'illustration, pas d'image d'ambiance. Les seules images sont les captures des projets réellement livrés.",
+    "keyCharacteristics": [
+      "Une seule grille de quatre rails porte tout le site, de l'accueil aux mentions légales.",
+      "La fiche T (tête pleine largeur, corps plus étroit) est l'unité de tout contenu qu'on peut prendre en main.",
+      "Une fiche qui mène à une page porte d'abord le problème du client, écrit à la main.",
+      "Le rouge ne sert qu'à ce qui demande ou consigne une décision, et il n'y a qu'un bouton rouge par écran.",
+      "Tout est en aplat : le seul relief est l'ombre courte du papier posé sur la tôle."
+    ],
+    "rules": [
+      {
+        "name": "La règle du cavalier",
+        "body": "Le rouge demande ou consigne une décision : bouton d'action, cavalier, lien, tampon « Bon pour accord ». Il ne colore jamais un fond de section, une icône ou un titre.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du bouton unique",
+        "body": "Un écran ne montre qu'un bouton rouge : celui qui fait avancer le dossier sur cette page. Le bouton de l'en-tête, visible partout, est donc à l'encre.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des quatre papiers",
+        "body": "Bleu, rose et vert n'apparaissent que sur une fiche ou une pastille rattachée à leur format. Aucune couleur de papier ne sert à « égayer » un bloc.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle de l'encre diluée",
+        "body": "Un texte secondaire est de l'encre à opacité réduite sur son papier, pas un gris neutre : il garde la teinte du fond.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des quatre largeurs",
+        "body": "Archivo ne se règle que sur quatre largeurs, définies une fois dans `src/app/globals.css` : `--chasse-affiche` (66 %), `--chasse-titre` (74 %), `--chasse-label` (82 %), `--chasse-action` (90 %). Dans le balisage : `chasse-affiche`, `chasse-titre`, `chasse-label`, `chasse-action`. Le texte courant reste à 100 %. Aucune autre valeur de `font-stretch`.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle des deux voix",
+        "body": "L'imprimé parle pour vcomputer26, le manuscrit pour le client. Une phrase écrite à la main est toujours quelque chose que le client dit, se dit ou saisit : un problème de départ, jamais un résultat, un titre ou un argument.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de l'apostrophe",
+        "body": "Le texte imprimé prend l'apostrophe typographique (’) et les espaces insécables : avant : ; ? ! et entre un nombre et son unité (200 €, 60 %, 48 h). C'est le travail de la fonction `fr()`, appliquée d'office au corps des pages d'expertise. Le manuscrit garde l'apostrophe droite : celle de Kalam laisse un trou dans le mot. Passer tout texte manuscrit par `manuscrit()` (`src/lib/typo.ts`).",
+        "section": "typography"
+      },
+      {
+        "name": "La règle du papier posé",
+        "body": "Une ombre signifie « ceci est une pièce de papier qu'on peut prendre ». La tôle, les sections et le pied de page n'en portent pas, et les boutons non plus : un bouton est un aplat.",
+        "section": "elevation"
+      },
+      {
+        "name": "La règle de la fiche qu'on soulève",
+        "body": "Seule une fiche cliquable réagit au survol, en remontant de 4 px dans sa fente. Pas de changement de couleur, pas d'ombre qui grossit.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** composer chaque section sur les quatre rails : titre sur trois, introduction dans le quatrième, contenu sur la grille entière.",
+      "**Do** ranger toute liste de fiches dans un rail : étiquette, casier, puis fentes libres.",
+      "**Do** écrire le problème du client à la main (Kalam, bleu stylo) en tête de toute fiche qui mène à une page, et tout le reste en Archivo.",
+      "**Do** garder une couleur de papier par format : jaune diagnostic, bleu ingénieur déployé, rose pilotage, vert formation.",
+      "**Do** garder le rouge cavalier pour l'action, le cavalier, les liens et le tampon « Bon pour accord ».",
+      "**Do** teinter un texte secondaire avec l'encre à 75–85 % d'opacité sur son papier.",
+      "**Do** donner 2.75rem de haut au moins à tout ce qui se clique.",
+      "**Do** écrire en toutes lettres les classes de couleur d'une fiche (`fiche--jaune`, `bg-fiche-bleu`) : Tailwind ne garde que les classes qu'il lit dans le code."
+    ],
+    "donts": [
+      "**Don't** centrer un titre au-dessus d'une grille de cartes à icône : c'est la page d'agence que ce site remplace.",
+      "**Don't** présenter une expertise par son descriptif de catalogue : la fiche montre le problème du client, le descriptif reste pour Google.",
+      "**Don't** utiliser l'écriture à la main pour un titre, un argument, un résultat ou un bouton.",
+      "**Don't** montrer deux boutons rouges dans le même écran.",
+      "**Don't** poser une couleur de papier sur un fond de section, un titre ou une icône.",
+      "**Don't** simuler un relief : pas de reflet clair, de lèvre, de biseau, de dégradé, de flou, de lueur ni d'ombre sans décalage.",
+      "**Don't** régler Archivo sur une autre largeur que les quatre prévues.",
+      "**Don't** arrondir au-delà de 6px ni dessiner de pilule ou de cercle.",
+      "**Don't** imbriquer une fiche dans une feuille, ni une feuille dans une fiche.",
+      "**Don't** animer autre chose que la chute des fiches et le tiroir."
+    ]
+  }
+}

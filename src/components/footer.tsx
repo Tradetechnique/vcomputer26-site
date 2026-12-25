@@ -1,85 +1,115 @@
 import Link from "next/link";
 
-import { getSortedArticles } from "@/lib/articles";
-import { Separator } from "@/components/ui/separator";
-import { Logo } from "@/components/logo";
+import { formats } from "@/lib/accompagnement";
+import { getDomainGroups } from "@/lib/domains";
+import { Pastille } from "@/components/fiche";
+import { Signature } from "@/components/logo";
 
+const lien =
+  "underline-offset-4 decoration-fiche-jaune decoration-2 hover:underline";
+
+/**
+ * Pied de page : le socle du planning. Il sert aussi de légende,
+ * puisque c'est ici que l'on retrouve le code couleur des quatre formats.
+ */
 export function Footer() {
-  const articles = getSortedArticles();
+  const expertises = getDomainGroups().flatMap((groupe) => groupe.articles);
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-background/60">
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* Brand */}
-          <div className="md:col-span-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <Logo size={36} idSuffix="footer" />
-              <span className="font-display text-lg font-semibold">
-                vcomputer26
-              </span>
+    <footer className="zone-encre">
+      <div className="wrap py-14 lg:py-16">
+        <div className="rails">
+          <div>
+            <Link
+              href="/"
+              aria-label="vcomputer26, retour à l’accueil"
+              className="inline-block rounded-md"
+            >
+              <Signature />
             </Link>
-            <p className="mt-3 text-xs font-medium italic gradient-text">
-              Your Vision, Our Innovation.
+            <p className="mt-5 max-w-xs text-[0.975rem] leading-relaxed text-fiche-blanc/80">
+              Conseil et intégration IA pour les entreprises. On comprend votre
+              métier, on branche l&rsquo;IA sur vos outils, on forme vos
+              équipes.
             </p>
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
-              Solutions digitales sur mesure : marketing, développement, e-commerce, CRM, IA. On construit, on déploie, on optimise.
+            <p className="t-label mt-5 text-fiche-blanc/70">
+              Your Vision, Our Innovation.
             </p>
           </div>
 
-          {/* Services */}
-          <div className="md:col-span-5">
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Services
-            </h3>
-            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {articles.map((a) => (
-                <li key={a.url}>
+          <nav aria-labelledby="pied-accompagnement">
+            <h2 id="pied-accompagnement" className="t-label text-fiche-blanc/70">
+              Accompagnement
+            </h2>
+            <ul className="mt-4 flex flex-col gap-2.5 text-[0.975rem]">
+              {formats.map((format) => (
+                <li key={format.id} className="flex items-baseline gap-2.5">
+                  <Pastille
+                    couleur={format.couleur}
+                    className="translate-y-px"
+                  />
                   <Link
-                    href={a.url}
-                    className="text-sm text-foreground/80 hover:text-sky-300 transition-colors"
+                    href={`/accompagnement#${format.id}`}
+                    className={lien}
                   >
-                    {a.title}
+                    {format.titre}
+                  </Link>
+                </li>
+              ))}
+              <li className="mt-1">
+                <Link href="/accompagnement#methode" className={lien}>
+                  La méthode en quatre étapes
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="pied-expertises">
+            <h2 id="pied-expertises" className="t-label text-fiche-blanc/70">
+              Expertises
+            </h2>
+            <ul className="mt-4 flex flex-col gap-2.5 text-[0.975rem]">
+              {expertises.map((expertise) => (
+                <li key={expertise.url}>
+                  <Link href={expertise.url} className={lien}>
+                    {expertise.navTitle}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Liens */}
-          <div className="md:col-span-3">
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Plus
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm">
+          <nav aria-labelledby="pied-plus">
+            <h2 id="pied-plus" className="t-label text-fiche-blanc/70">
+              Le reste du site
+            </h2>
+            <ul className="mt-4 flex flex-col gap-2.5 text-[0.975rem]">
               <li>
-                <Link href="/#contact" className="hover:text-sky-300 transition-colors">
-                  Contact
+                <Link href="/portfolio" className={lien}>
+                  Cas clients
                 </Link>
               </li>
               <li>
-                <Link href="/articles" className="hover:text-sky-300 transition-colors">
-                  Tous les services
+                <Link href="/#contact" className={lien}>
+                  Demander un diagnostic
                 </Link>
               </li>
               <li>
-                <Link href="/portfolio" className="hover:text-sky-300 transition-colors">
-                  Portfolio
-                </Link>
+                <a href="mailto:contact@vcomputer26.com" className={lien}>
+                  contact@vcomputer26.com
+                </a>
               </li>
               <li>
-                <Link href="/mentions-legales" className="hover:text-sky-300 transition-colors">
+                <Link href="/mentions-legales" className={lien}>
                   Mentions légales
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <Separator className="my-10" />
-
-        <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground sm:flex-row">
+        <div className="mt-12 flex flex-col gap-2 border-t border-fiche-blanc/20 pt-6 text-sm text-fiche-blanc/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} vcomputer26. Tous droits réservés.</p>
           <p>Site conçu, développé et déployé par vcomputer26.</p>
         </div>

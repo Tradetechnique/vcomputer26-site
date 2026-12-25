@@ -1,15 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
-  <defs>
-    <linearGradient id="brainGrad2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#8B5CF6"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Brain icon (right side) -->
-  <g transform="translate(300, 0)">
-    <g stroke="url(#brainGrad2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 300" fill="none">
+  <!-- Signature complète : le symbole sur son carré jaune, suivi du nom en minuscules. -->
+  <rect width="300" height="300" rx="36" fill="#FFD324"/>
+  <g transform="translate(33.5 27.4) scale(0.86)">
+    <g stroke="#16181D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M 65 50 L 115 35 L 175 45 L 215 75 L 220 130 L 200 175 L 175 210 L 175 250"/>
       <path d="M 50 90 L 95 75 L 115 35"/>
       <path d="M 50 90 L 75 130 L 60 170"/>
@@ -23,31 +16,24 @@
       <path d="M 60 170 L 95 75"/>
       <path d="M 165 90 L 175 45"/>
     </g>
-    <g fill="url(#brainGrad2)">
-      <circle cx="65" cy="50" r="8"/>
-      <circle cx="115" cy="35" r="9"/>
-      <circle cx="175" cy="45" r="8"/>
-      <circle cx="215" cy="75" r="8"/>
-      <circle cx="50" cy="90" r="7"/>
-      <circle cx="95" cy="75" r="7"/>
-      <circle cx="165" cy="90" r="7"/>
-      <circle cx="75" cy="130" r="8"/>
-      <circle cx="130" cy="110" r="9"/>
-      <circle cx="220" cy="130" r="8"/>
-      <circle cx="60" cy="170" r="7"/>
-      <circle cx="165" cy="150" r="8"/>
-      <circle cx="200" cy="175" r="7"/>
-      <circle cx="110" cy="180" r="8"/>
-      <circle cx="145" cy="215" r="8"/>
-      <circle cx="175" cy="250" r="11"/>
+    <g fill="#16181D">
+      <circle cx="65" cy="50" r="10"/>
+      <circle cx="115" cy="35" r="11"/>
+      <circle cx="175" cy="45" r="10"/>
+      <circle cx="215" cy="75" r="10"/>
+      <circle cx="50" cy="90" r="9"/>
+      <circle cx="95" cy="75" r="9"/>
+      <circle cx="165" cy="90" r="9"/>
+      <circle cx="75" cy="130" r="10"/>
+      <circle cx="130" cy="110" r="11"/>
+      <circle cx="220" cy="130" r="10"/>
+      <circle cx="60" cy="170" r="9"/>
+      <circle cx="165" cy="150" r="10"/>
+      <circle cx="200" cy="175" r="9"/>
+      <circle cx="110" cy="180" r="10"/>
+      <circle cx="145" cy="215" r="10"/>
+      <circle cx="175" cy="250" r="13"/>
     </g>
   </g>
-
-  <!-- Tagline (left/bottom) -->
-  <text x="30" y="280" font-family="'Space Grotesk', system-ui, sans-serif" font-size="38" font-weight="600" fill="url(#brainGrad2)">
-    Your Vision,
-  </text>
-  <text x="30" y="325" font-family="'Space Grotesk', system-ui, sans-serif" font-size="38" font-weight="600" fill="url(#brainGrad2)">
-    Our Innovation
-  </text>
+  <text x="352" y="196" font-family="Archivo, 'Arial Narrow', Arial, sans-serif" font-size="148" font-weight="800" font-stretch="75%" letter-spacing="-1.5" fill="#16181D">vcomputer26</text>
 </svg>

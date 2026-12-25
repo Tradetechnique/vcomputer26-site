@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CATEGORIES, formatStartDate, type Project } from "@/lib/projects";
+import { fr, manuscrit } from "@/lib/typo";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 
 /** Initiales du titre pour le visuel de remplacement (max 2 lettres). */
 function initials(title: string): string {
@@ -18,8 +17,9 @@ function initials(title: string): string {
 }
 
 /**
- * Visuel d'un projet : screenshot (plein cadre, entier ou dans un cadre de
- * téléphone selon le projet), ou placeholder généré à partir des initiales.
+ * Visuel d'un cas : capture d'écran (plein cadre, entière ou dans un cadre
+ * de téléphone selon le projet), tampon « Projet en cours », ou initiales
+ * quand il n'y a pas encore d'image.
  * Le parent doit être positionné (relative) et définir les dimensions.
  */
 function ProjectImage({
@@ -31,20 +31,9 @@ function ProjectImage({
 }) {
   if (project.wip) {
     return (
-      <div
-        aria-hidden="true"
-        className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-sky-500/20 via-background to-violet-500/20"
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-foreground/90">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-400" />
-          </span>
-          Projet en cours
-        </span>
-        <span className="text-xs text-muted-foreground">
-          Bientôt en ligne
-        </span>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-4">
+        <span className="tampon tampon--encre">Projet en cours</span>
+        <span className="text-sm text-encre/80">Bientôt en ligne</span>
       </div>
     );
   }
@@ -53,9 +42,9 @@ function ProjectImage({
     return (
       <div
         aria-hidden="true"
-        className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/20 via-background to-violet-500/20"
+        className="flex h-full w-full items-center justify-center"
       >
-        <span className="font-display text-5xl font-bold gradient-text opacity-70">
+        <span className="text-6xl font-extrabold text-encre/60 chasse-affiche">
           {initials(project.title)}
         </span>
       </div>
@@ -64,13 +53,13 @@ function ProjectImage({
 
   if (project.frame === "phone") {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/15 via-background to-violet-500/15 py-4">
-        <div className="relative h-44 w-[5.4rem] overflow-hidden rounded-[1.1rem] border-[3px] border-white/25 shadow-lg shadow-black/40 transition-transform duration-500 group-hover:scale-105">
+      <div className="flex h-full w-full items-center justify-center py-4">
+        <div className="relative h-44 w-[5.4rem] overflow-hidden rounded-[1.1rem] border-[3px] border-encre shadow-papier sm:h-60 sm:w-[7.35rem] sm:rounded-[1.4rem]">
           <Image
             src={project.image}
-            alt={`Aperçu de l'application ${project.title}`}
+            alt={`Aperçu de l’application ${project.title}`}
             fill
-            sizes="96px"
+            sizes="120px"
             className="object-cover object-top"
           />
         </div>
@@ -85,8 +74,7 @@ function ProjectImage({
       fill
       sizes={sizes}
       className={cn(
-        "transition-transform duration-500 group-hover:scale-105",
-        project.imageFit === "contain" ? "object-contain p-2" : "object-cover",
+        project.imageFit === "contain" ? "object-contain p-2" : "object-cover object-top",
       )}
     />
   );
@@ -98,111 +86,113 @@ function imageBgStyle(project: Project) {
     : undefined;
 }
 
+/**
+ * Un cas client, en entier : le problème de départ écrit à la main, puis le
+ * nom du projet, le secteur, ce qui a été mis en place. Les outils viennent
+ * en dernier.
+ */
 export function ProjectCard({ project }: { project: Project }) {
   const dateLabel = formatStartDate(project.startDate);
   const category = CATEGORIES[project.category];
 
   return (
-    <Card className="group overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05] hover:-translate-y-1">
-      <article className="flex flex-col sm:flex-row">
-        <div
-          className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-72 sm:min-h-[13rem]"
-          style={imageBgStyle(project)}
-        >
-          <ProjectImage
-            project={project}
-            sizes="(max-width: 640px) 100vw, 288px"
-          />
-        </div>
+    <article className="feuille flex flex-col overflow-hidden sm:flex-row">
+      <div
+        className="relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-encre/15 bg-muted sm:aspect-auto sm:min-h-[15rem] sm:w-72 sm:border-b-0 sm:border-r xl:w-[22rem]"
+        style={imageBgStyle(project)}
+      >
+        <ProjectImage
+          project={project}
+          sizes="(max-width: 640px) 100vw, 352px"
+        />
+      </div>
 
-        {/* Contenu */}
-        <div className="flex flex-1 flex-col p-6">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Badge className={cn("border", category.badgeClass)}>
-              {category.label}
-            </Badge>
-            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              <time dateTime={project.startDate} className="capitalize">
-                {dateLabel}
-              </time>
-            </span>
-          </div>
-
-          <h2 className="mt-3 font-display text-xl font-semibold tracking-tight">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h2>
+          <span className="t-main block text-[1.6rem] leading-[1.15]">
+            {manuscrit(project.problem)}
+          </span>
+          <span className="mt-2 block text-[1.15rem] font-extrabold leading-tight chasse-label">
             {project.url ? (
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-300"
+                className="inline-flex items-center gap-1 underline decoration-encre/40 underline-offset-4 hover:decoration-encre"
               >
                 {project.title}
-                <ArrowUpRight className="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">(nouvel onglet)</span>
               </a>
             ) : (
               project.title
             )}
-          </h2>
+          </span>
+        </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {project.description}
-          </p>
+        <p className="mt-2 text-[0.925rem] text-encre/80">
+          {project.sector} · {category.label} ·{" "}
+          <time dateTime={project.startDate}>{dateLabel}</time>
+        </p>
 
-          <div className="mt-4 flex flex-wrap gap-2 pt-1">
-            {project.technologies.map((tech) => (
-              <Badge key={tech} variant="outline">
-                {tech}
-              </Badge>
-            ))}
-          </div>
+        <p className="mt-4 max-w-[58ch] text-[0.975rem] leading-relaxed">
+          {fr(project.description)}
+        </p>
 
-          {project.service && (
+        {project.service && (
+          <p className="mt-4">
             <Link
               href={project.service.url}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sky-400 transition-colors hover:text-sky-300"
+              className="text-[0.95rem] font-bold underline decoration-cavalier decoration-2 underline-offset-4 chasse-action hover:text-cavalier-fonce"
             >
-              Service associé : {project.service.title}
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              Expertise associée&nbsp;: {project.service.title}
+              <ArrowRight
+                className="ml-1.5 inline-block h-4 w-4 align-[-0.15em]"
+                aria-hidden="true"
+              />
             </Link>
-          )}
-        </div>
-      </article>
-    </Card>
+          </p>
+        )}
+
+        <p className="mt-auto pt-5 text-[0.875rem] text-encre/75">
+          <span className="font-bold text-encre/85">Outils&nbsp;:</span>{" "}
+          {project.technologies.join(" · ")}
+        </p>
+      </div>
+    </article>
   );
 }
 
 /**
- * Version compacte pour la section « Dernières réalisations » de l'accueil :
- * visuel + catégorie + titre, toute la carte pointe vers le portfolio.
+ * Version courte pour l'accueil : visuel, problème écrit à la main, nom du
+ * projet et secteur. Toute la carte mène aux cas clients.
  */
 export function ProjectTeaser({ project }: { project: Project }) {
-  const category = CATEGORIES[project.category];
-
   return (
     <Link
       href="/portfolio"
-      className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="feuille group flex h-full flex-col overflow-hidden transition-transform duration-150 ease-out hover:-translate-y-1"
     >
-      <Card className="h-full overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05] hover:-translate-y-1">
-        <div
-          className="relative aspect-[16/9] w-full overflow-hidden"
-          style={imageBgStyle(project)}
-        >
-          <ProjectImage
-            project={project}
-            sizes="(max-width: 640px) 100vw, 400px"
-          />
-        </div>
-        <div className="p-5">
-          <Badge className={cn("border", category.badgeClass)}>
-            {category.label}
-          </Badge>
-          <h3 className="mt-3 font-display text-base font-semibold tracking-tight transition-colors group-hover:text-sky-300">
+      <div
+        className="relative aspect-[16/9] w-full overflow-hidden border-b border-encre/15 bg-muted"
+        style={imageBgStyle(project)}
+      >
+        <ProjectImage
+          project={project}
+          sizes="(max-width: 640px) 100vw, 640px"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3>
+          <span className="t-main block text-[1.5rem] leading-[1.15]">
+            {manuscrit(project.problem)}
+          </span>
+          <span className="mt-2 block font-extrabold leading-tight chasse-label">
             {project.title}
-          </h3>
-        </div>
-      </Card>
+          </span>
+        </h3>
+        <p className="mt-1 text-[0.925rem] text-encre/80">{project.sector}</p>
+      </div>
     </Link>
   );
 }

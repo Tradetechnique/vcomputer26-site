@@ -4,29 +4,31 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+/**
+ * Le rouge (variant "default") est réservé à l'action principale :
+ * un seul bouton rouge par écran, celui qui fait avancer le dossier.
+ * Le bouton de l'en-tête, visible partout, est donc à l'encre ("secondary").
+ */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "t-bouton inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-base transition-[background-color,color,transform] duration-150 disabled:pointer-events-none disabled:opacity-55 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20",
-        gradient:
-          "bg-gradient-to-r from-sky-500 to-violet-500 text-white hover:from-sky-400 hover:to-violet-400 shadow-lg shadow-violet-500/20",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background/40 backdrop-blur-sm hover:bg-accent/30 hover:text-accent-foreground",
+          "bg-cavalier text-white hover:bg-cavalier-fonce active:translate-y-px",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent/30 hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-encre text-fiche-blanc hover:bg-encre/85 active:translate-y-px",
+        outline:
+          "border-[1.5px] border-encre bg-transparent text-encre hover:bg-encre hover:text-fiche-blanc active:translate-y-px",
+        ghost: "text-encre hover:bg-encre/10",
+        link: "h-auto px-0 text-encre underline decoration-cavalier decoration-2 underline-offset-4 hover:text-cavalier-fonce",
+        destructive: "bg-erreur text-white hover:bg-erreur/90",
       },
       size: {
-        default: "h-10 px-5 py-2",
-        sm: "h-9 rounded-lg px-3",
-        lg: "h-12 rounded-2xl px-7 text-base",
-        icon: "h-10 w-10",
+        default: "h-11 px-5",
+        sm: "h-9 px-3.5 text-sm",
+        lg: "h-[3.25rem] px-7 text-[1.0625rem]",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

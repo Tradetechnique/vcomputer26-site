@@ -1,42 +1,54 @@
 ---
-title: "Développement et intégration d'outils IA"
-description: "Agents IA, automatisations LLM, RAG, chatbots, intégrations Claude / OpenAI. De l'idée au déploiement."
-icon: "Sparkles"
+title: "Agents et outils IA\u00A0: de la démonstration à la production"
+description: "Développement et intégration d’outils IA : agents, automatisations, RAG, assistants internes, intégrations Claude et OpenAI, branchés sur vos données et mis en production avec leurs garde-fous."
+problem: "La démo d’IA a impressionné, puis rien n’a changé"
+navTitle: "Agents & outils IA"
+domain: "ia"
 order: 9
 ---
 
-## Le contexte
+## Ce qui coince
 
-L'IA générative n'est plus un gadget : un agent bien construit peut **traiter 80 % des demandes de support de niveau 1**, résumer 200 rapports par jour, qualifier les leads entrants, rédiger les briefs commerciaux, ou exploser la productivité d'un service interne. Encore faut-il **dépasser le démonstrateur ChatGPT** et construire un outil fiable, intégré à vos données, et déployable en production.
+L’IA générative n’est plus un gadget. Un agent bien construit peut prendre en charge une grande partie des demandes de support de premier niveau, résumer des centaines de rapports, qualifier les demandes entrantes ou préparer les dossiers commerciaux. Encore faut-il **dépasser la démonstration sur ChatGPT** et construire un outil fiable, relié à vos données, qui tourne tous les jours en production.
 
-## Notre approche
+C’est là que la plupart des projets s’arrêtent : la démonstration impressionne, puis rien n’arrive dans le travail quotidien.
 
-On distingue trois niveaux d'IA en entreprise, qu'on adresse différemment :
+## Ce que l’IA change
 
-1. **Productivité individuelle** : Claude, ChatGPT, Notion AI configurés avec des prompts maison et de la documentation interne. Faible coût, fort impact en quelques jours.
-2. **Agents internes spécialisés** : assistants connectés à vos bases de connaissances (RAG), capables d'interroger vos CRM, ERP, Slack ou Notion en temps réel.
-3. **Produits IA orientés utilisateur final** : SaaS ou features IA intégrées à votre produit (rédaction assistée, classification, génération…).
+Tout le monde a accès aux mêmes modèles. Avoir Claude ou ChatGPT n’est pas plus un avantage qu’avoir un tableur. L’avantage vient de ce que vous branchez dessus : vos données, vos règles métier, vos outils, et la méthode pour que vos équipes s’en servent vraiment.
 
-Côté technique, on travaille principalement avec **Claude (Anthropic)** et **OpenAI**, et on intègre les vector databases qui s'imposent (Pinecone, Weaviate, PGVector). Pour les agents, on utilise le **Claude Agent SDK** et / ou des frameworks comme LangGraph quand c'est justifié.
+On distingue trois niveaux d’IA en entreprise, que l’on traite différemment :
 
-## Ce qu'on livre
+1. **La productivité individuelle** : Claude, ChatGPT ou Notion AI, configurés avec des consignes maison et votre documentation interne. Peu coûteux, utile en quelques jours.
+2. **Les agents internes spécialisés** : des assistants reliés à vos bases de connaissances (RAG), capables d’interroger votre CRM, votre ERP, Slack ou Notion en temps réel.
+3. **Les produits IA destinés à vos clients** : un service en ligne ou des fonctions IA intégrées à votre produit (rédaction assistée, classification, génération…).
 
-- Atelier de cadrage IA (cas d'usage, ROI estimé, faisabilité technique)
-- Architecture documentée (modèle, vector DB, RAG, garde-fous)
-- POC en 2 à 4 semaines pour valider le cas d'usage
-- Développement et déploiement de l'agent / outil IA en production
-- Mise en place des garde-fous (prompt injection, PII, hallucinations)
-- Monitoring et observabilité (Langfuse, Helicone, OpenTelemetry)
-- Estimation et optimisation des coûts d'inférence
-- Formation des équipes à l'utilisation et à la maintenance
+## Comment on intervient
 
-## Cas typiques
+On commence par le cas d’usage, pas par la technologie : quelle tâche, pour qui, avec quelles données, et comment on saura que ça marche.
 
-- **Assistant interne** branché sur les tickets Zendesk + la doc produit Notion, qui répond aux nouveaux tickets en draft
-- **Agent commercial** qui qualifie les leads entrants, enrichit les profils via Clearbit/Apollo, et écrit un premier message personnalisé
-- **Outil de génération de contenu** marketing intégré à votre back-office, avec garde-fous tonalité et faits
-- **Pipeline d'analyse** qui parcourt vos transcripts d'appels, en extrait insights et objections récurrentes
+Côté technique, on travaille principalement avec **Claude (Anthropic)** et **OpenAI**, et avec les bases vectorielles adaptées (Pinecone, Weaviate, PGVector). Pour les agents, on utilise le **Claude Agent SDK** ou des frameworks comme LangGraph quand c’est justifié.
+
+On valide chaque cas d’usage par un prototype avant d’aller en production, puis on installe ce qui sépare une démonstration d’un outil : garde-fous, suivi, maîtrise des coûts.
+
+## Ce que vous obtenez
+
+- Un atelier de cadrage IA : cas d’usage, retour sur investissement estimé, faisabilité technique
+- Une architecture documentée : modèle, base vectorielle, RAG, garde-fous
+- Un prototype en 2 à 4 semaines pour valider le cas d’usage
+- Le développement et la mise en production de l’agent ou de l’outil
+- Les garde-fous : injection de prompt, données personnelles, hallucinations
+- Le suivi en production (Langfuse, Helicone, OpenTelemetry)
+- L’estimation et l’optimisation des coûts d’inférence
+- La formation de vos équipes à l’utilisation et à la maintenance
+
+## Pour qui
+
+- **Un assistant interne** relié aux tickets Zendesk et à la documentation produit, qui prépare les réponses aux nouveaux tickets
+- **Un agent commercial** qui qualifie les demandes entrantes, enrichit les profils avec Clearbit ou Apollo et rédige un premier message personnalisé
+- **Un outil de production de contenu** marketing intégré à votre back-office, avec des garde-fous sur le ton et sur les faits
+- **Une chaîne d’analyse** qui parcourt les transcriptions de vos appels et en tire les enseignements et les objections récurrentes
 
 ## Pourquoi nous
 
-L'IA, c'est aussi notre quotidien. On construit avec, on déploie avec, et on est sensibilisés aux pièges : **hallucinations, prompt injection, coût qui explose, latence, dérive du modèle au fil des updates fournisseur**. On vous évite de les découvrir en production.
+L’IA, c’est notre quotidien : on construit avec, on déploie avec, et on en connaît les pièges. **Hallucinations, injection de prompt, coûts qui s’envolent, latence, comportement du modèle qui change au fil des mises à jour du fournisseur** : on vous évite de les découvrir en production.

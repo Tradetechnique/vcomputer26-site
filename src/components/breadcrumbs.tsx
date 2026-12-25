@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight, Home } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -14,43 +13,38 @@ interface BreadcrumbsProps {
 }
 
 /**
- * Fil d'Ariane visible.
+ * Fil d'Ariane visible : il situe la page sur le planning (rail, puis fiche).
  * Le JSON-LD équivalent est injecté séparément via breadcrumbSchema() + <JsonLd />.
  */
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
-    <nav
-      aria-label="Fil d'Ariane"
-      className={cn("flex items-center gap-1 text-sm", className)}
-    >
-      <ol className="flex flex-wrap items-center gap-1.5">
-        <li className="flex items-center">
+    <nav aria-label="Fil d’Ariane" className={cn("text-[0.925rem]", className)}>
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <li>
           <Link
             href="/"
-            className="flex items-center gap-1 text-muted-foreground transition-colors hover:text-sky-300"
+            className="text-encre/80 underline-offset-4 hover:text-encre hover:underline"
           >
-            <Home className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sr-only">Accueil</span>
+            Accueil
           </Link>
         </li>
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
-            <li key={`${item.name}-${idx}`} className="flex items-center gap-1.5">
-              <ChevronRight
-                className="h-3.5 w-3.5 text-muted-foreground/60"
-                aria-hidden="true"
-              />
+            <li key={`${item.name}-${idx}`} className="flex items-center gap-2">
+              <span aria-hidden="true" className="text-encre/50">
+                /
+              </span>
               {item.url && !isLast ? (
                 <Link
                   href={item.url}
-                  className="text-muted-foreground transition-colors hover:text-sky-300"
+                  className="text-encre/80 underline-offset-4 hover:text-encre hover:underline"
                 >
                   {item.name}
                 </Link>
               ) : (
                 <span
-                  className="text-foreground/90 truncate max-w-[200px] sm:max-w-none"
+                  className="font-semibold"
                   aria-current={isLast ? "page" : undefined}
                 >
                   {item.name}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 
 import {
   CATEGORIES,
@@ -14,13 +13,11 @@ import {
 import { breadcrumbSchema } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
+import { AppelDiagnostic } from "@/components/appel-diagnostic";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { FloatingOrbs } from "@/components/floating-orbs";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/pagination";
 import { ProjectCard } from "@/components/project-card";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 
 interface PageProps {
   searchParams: Promise<{ page?: string; cat?: string }>;
@@ -47,9 +44,9 @@ export async function generateMetadata({
   const page = parsePage(rawPage);
   const suffix = page > 1 ? ` — page ${page}` : "";
   return {
-    title: `Portfolio${suffix}`,
+    title: `Cas clients${suffix}`,
     description:
-      "Nos réalisations : sites web, e-commerce, applications mobiles, Odoo et CRM. Découvrez les projets menés par vcomputer26.",
+      "Les dossiers traités par vcomputer26 : pour chaque cas client, le secteur, le problème de départ et ce qui a été mis en place. Sites, e-commerce, applications mobiles, Odoo et CRM.",
     alternates: {
       // Les vues filtrées pointent vers la liste complète pour éviter
       // le contenu dupliqué.
@@ -77,12 +74,12 @@ export default async function PortfolioPage({ searchParams }: PageProps) {
   const projects = getProjectsPage(page, category);
   const totalProjects = getSortedProjects(category).length;
 
-  const filterLinkClass = (active: boolean) =>
+  // Les filtres reprennent la forme des étiquettes de rail : papier blanc
+  // au repos, encre pour le filtre actif.
+  const filtre = (active: boolean) =>
     cn(
-      "inline-flex h-9 items-center rounded-xl border px-4 text-sm transition-colors",
-      active
-        ? "border-transparent bg-gradient-to-r from-sky-500 to-violet-500 font-semibold text-white"
-        : "border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:text-sky-300",
+      "etiquette min-h-[2.75rem] items-center transition-colors",
+      active ? "etiquette--encre" : "hover:bg-fiche-jaune",
     );
 
   return (
@@ -90,14 +87,14 @@ export default async function PortfolioPage({ searchParams }: PageProps) {
       <JsonLd
         data={breadcrumbSchema([
           { name: "Accueil", url: "/" },
-          { name: "Portfolio", url: "/portfolio" },
+          { name: "Cas clients", url: "/portfolio" },
         ])}
       />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Portfolio vcomputer26",
+          name: "Cas clients vcomputer26",
           numberOfItems: totalProjects,
           itemListElement: projects.map((p, idx) => ({
             "@type": "ListItem",
@@ -107,99 +104,75 @@ export default async function PortfolioPage({ searchParams }: PageProps) {
           })),
         }}
       />
-      <section className="relative overflow-hidden">
-        <FloatingOrbs />
-        <div className="container relative mx-auto px-6 py-20 sm:py-28">
-          <Breadcrumbs
-            items={[{ name: "Portfolio", url: "/portfolio" }]}
-            className="mb-8"
-          />
 
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
-              Nos <span className="gradient-text">réalisations</span>
-            </h1>
-            <p className="mt-4 text-muted-foreground">
-              Un aperçu des projets que nous avons conçus, développés et
-              déployés — du plus récent au plus ancien.
-            </p>
-          </div>
+      <div className="wrap pb-24 pt-8 sm:pt-10 xl:pb-32">
+        <Breadcrumbs items={[{ name: "Cas clients" }]} />
 
-          {/* Filtres par catégorie */}
-          <nav
-            aria-label="Filtrer les projets par catégorie"
-            className="mb-12 flex flex-wrap justify-center gap-2"
-          >
-            <Link
-              href="/portfolio"
-              className={filterLinkClass(category === undefined)}
-              aria-current={category === undefined ? "true" : undefined}
-            >
-              Tous
-            </Link>
+        <header className="rails mt-8 items-end gap-y-6">
+          <h1 className="t-display sm:col-span-2 xl:col-span-3">
+            Des dossiers déjà traités.
+          </h1>
+          <p className="t-chapo max-w-[46ch] sm:col-span-2 xl:col-span-1 xl:pb-2">
+            Pour chaque cas&nbsp;: le problème de départ, le secteur et ce
+            qu&rsquo;on a mis en place. Du plus récent au plus ancien.
+          </p>
+        </header>
+
+        {/* Filtres par catégorie */}
+        <nav aria-label="Filtrer les cas par type de projet" className="mt-10">
+          <ul className="flex flex-wrap gap-2.5">
+            <li>
+              <Link
+                href="/portfolio"
+                className={filtre(category === undefined)}
+                aria-current={category === undefined ? "true" : undefined}
+              >
+                Tous
+              </Link>
+            </li>
             {(
               Object.entries(CATEGORIES) as Array<
                 [ProjectCategory, (typeof CATEGORIES)[ProjectCategory]]
               >
             ).map(([key, c]) => (
-              <Link
-                key={key}
-                href={`/portfolio?cat=${key}`}
-                className={filterLinkClass(category === key)}
-                aria-current={category === key ? "true" : undefined}
-              >
-                {c.label}
-              </Link>
+              <li key={key}>
+                <Link
+                  href={`/portfolio?cat=${key}`}
+                  className={filtre(category === key)}
+                  aria-current={category === key ? "true" : undefined}
+                >
+                  {c.label}
+                </Link>
+              </li>
             ))}
-          </nav>
+          </ul>
+        </nav>
 
-          <div className="mx-auto flex max-w-4xl flex-col gap-6">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-
-          <Pagination
-            currentPage={page}
-            totalPages={totalPages}
-            basePath="/portfolio"
-            query={{ cat: category }}
-            className="mt-12"
-          />
-
-          <p className="mt-6 text-center text-xs text-muted-foreground">
-            Page {page} sur {totalPages} — {totalProjects}{" "}
-            {totalProjects > 1 ? "projets" : "projet"}
-          </p>
-
-          {/* Appel à l'action */}
-          <div className="mx-auto mt-16 max-w-3xl">
-            <Card className="gradient-border">
-              <CardContent className="p-8 text-center sm:p-10">
-                <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                  Un projet similaire en tête&nbsp;?
-                </h2>
-                <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-                  Site, boutique en ligne, application mobile ou Odoo&nbsp;:
-                  racontez-nous votre besoin, on vous propose une feuille de
-                  route concrète sous 48&nbsp;h.
-                </p>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <Button variant="gradient" size="lg" asChild>
-                    <Link href="/#contact">Démarrer un projet</Link>
-                  </Button>
-                  <Button variant="outline" size="lg" asChild>
-                    <Link href="/articles">
-                      Voir nos services
-                      <ArrowRight className="ml-1.5 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="mt-8 flex flex-col gap-8">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
         </div>
-      </section>
+
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          basePath="/portfolio"
+          query={{ cat: category }}
+          className="mt-12"
+        />
+
+        <p className="mt-5 text-center text-[0.925rem] text-encre/80">
+          Page {page} sur {totalPages} · {totalProjects} cas
+        </p>
+
+        <AppelDiagnostic
+          className="mt-20 xl:mt-28"
+          titre="Un dossier qui ressemble au vôtre ?"
+          texte="Racontez-nous votre situation : on vous propose une feuille de route concrète sous 48 h."
+          lien={{ label: "Voir nos expertises", href: "/articles" }}
+        />
+      </div>
     </>
   );
 }
